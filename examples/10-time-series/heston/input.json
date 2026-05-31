@@ -1,0 +1,1 @@
+{ "name": "AriaTimeSeries/1", "arguments": [{ "model": "heston", "spot": 100, "V0": 0.04, "kappa": 2.0, "theta": 0.04, "xi": 0.3, "rho": -0.7, "rate": 0.05, "days": 60, "seed": 42 }] }

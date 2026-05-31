@@ -1,0 +1,20 @@
+{
+  "name": "AriaCalibrate/1",
+  "arguments": [{
+    "model": "heston",
+    "spot": 100, "rate": 0.05, "q": 0.0,
+    "instruments": [
+      {"strike":  80, "T": 0.5, "price": 22.50, "weight": 1.0},
+      {"strike":  90, "T": 0.5, "price": 14.80, "weight": 1.0},
+      {"strike": 100, "T": 0.5, "price":  8.50, "weight": 1.0},
+      {"strike": 110, "T": 0.5, "price":  4.20, "weight": 1.0},
+      {"strike": 120, "T": 0.5, "price":  1.80, "weight": 1.0},
+      {"strike":  80, "T": 1.0, "price": 25.60, "weight": 1.0},
+      {"strike":  90, "T": 1.0, "price": 18.40, "weight": 1.0},
+      {"strike": 100, "T": 1.0, "price": 12.50, "weight": 1.0},
+      {"strike": 110, "T": 1.0, "price":  8.00, "weight": 1.0},
+      {"strike": 120, "T": 1.0, "price":  4.80, "weight": 1.0}
+    ],
+    "V0": 0.04, "kappa": 2.0, "theta": 0.04, "xi": 0.3, "rho": -0.5
+  }]
+}

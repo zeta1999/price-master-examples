@@ -1,0 +1,8 @@
+{
+  "name": "AriaMCPrice/1",
+  "arguments": [{
+    "script": "contract CreditLeg { let ce = credit_event(\"ISSUER\") let sv = survival(\"ISSUER\", 1.0) let lgd = 0.6 one(KRW) |> scale(1000000.0 * lgd * ce) |> when(2026-01-01) }",
+    "spot": 100, "vol": 0.20, "rate": 0.03, "T": 1.0,
+    "num_paths": 32768, "num_steps": 252, "seed": 42, "rng": "portable"
+  }]
+}

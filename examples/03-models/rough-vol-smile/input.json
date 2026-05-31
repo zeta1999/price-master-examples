@@ -1,0 +1,9 @@
+{
+  "name": "AriaRoughVolPrice/1",
+  "arguments": [{
+    "spot": 100, "rate": 0.05, "q": 0.0,
+    "sigma0": 0.2, "eta": 1.0, "H": 0.1, "rho": -0.7, "T": 0.5,
+    "strikes": [85, 90, 95, 100, 105, 110, 115],
+    "num_paths": 8000, "num_steps": 40, "seed": 7, "rng": "portable"
+  }]
+}

@@ -1,0 +1,58 @@
+-- TARN (Target Redemption Note)
+-- IR coupon accrues each period: coupon = max(rate - strike, 0) * notional
+-- Auto-redeems when cumulative coupon reaches target cap
+contract TARN {
+    let r = rate("SOFR")
+    let strike = 0.03
+    let notional = 1000000.0
+    let target = 0.15
+
+    -- Mutable state
+    var cum_coupon = 0.0
+    var redeemed = 0.0
+
+    -- Quarterly coupon dates
+    let d1 = when(2025-03-01, one(KRW))
+    let d2 = when(2025-06-01, one(KRW))
+    let d3 = when(2025-09-01, one(KRW))
+    let d4 = when(2025-12-01, one(KRW))
+    let d5 = when(2026-03-01, one(KRW))
+    let d6 = when(2026-06-01, one(KRW))
+    let d7 = when(2026-09-01, one(KRW))
+    let d8 = when(2026-12-01, one(KRW))
+
+    -- Per-period coupon (capped by remaining target)
+    let cpn1 = min(max(r - strike, 0.0) * 0.25, target - cum_coupon) * (1.0 - redeemed)
+    cum_coupon := cum_coupon + cpn1 * d1
+    redeemed := redeemed + cond(cum_coupon > target - 0.001, 1.0 - redeemed, 0.0) * d1
+
+    let cpn2 = min(max(r - strike, 0.0) * 0.25, target - cum_coupon) * (1.0 - redeemed)
+    cum_coupon := cum_coupon + cpn2 * d2
+    redeemed := redeemed + cond(cum_coupon > target - 0.001, 1.0 - redeemed, 0.0) * d2
+
+    let cpn3 = min(max(r - strike, 0.0) * 0.25, target - cum_coupon) * (1.0 - redeemed)
+    cum_coupon := cum_coupon + cpn3 * d3
+    redeemed := redeemed + cond(cum_coupon > target - 0.001, 1.0 - redeemed, 0.0) * d3
+
+    let cpn4 = min(max(r - strike, 0.0) * 0.25, target - cum_coupon) * (1.0 - redeemed)
+    cum_coupon := cum_coupon + cpn4 * d4
+    redeemed := redeemed + cond(cum_coupon > target - 0.001, 1.0 - redeemed, 0.0) * d4
+
+    let cpn5 = min(max(r - strike, 0.0) * 0.25, target - cum_coupon) * (1.0 - redeemed)
+    cum_coupon := cum_coupon + cpn5 * d5
+    redeemed := redeemed + cond(cum_coupon > target - 0.001, 1.0 - redeemed, 0.0) * d5
+
+    let cpn6 = min(max(r - strike, 0.0) * 0.25, target - cum_coupon) * (1.0 - redeemed)
+    cum_coupon := cum_coupon + cpn6 * d6
+    redeemed := redeemed + cond(cum_coupon > target - 0.001, 1.0 - redeemed, 0.0) * d6
+
+    let cpn7 = min(max(r - strike, 0.0) * 0.25, target - cum_coupon) * (1.0 - redeemed)
+    cum_coupon := cum_coupon + cpn7 * d7
+    redeemed := redeemed + cond(cum_coupon > target - 0.001, 1.0 - redeemed, 0.0) * d7
+
+    let cpn8 = min(max(r - strike, 0.0) * 0.25, target - cum_coupon) * (1.0 - redeemed)
+    cum_coupon := cum_coupon + cpn8 * d8
+
+    notional * (cpn1 * d1 + cpn2 * d2 + cpn3 * d3 + cpn4 * d4
+              + cpn5 * d5 + cpn6 * d6 + cpn7 * d7 + cpn8 * d8)
+}

@@ -1,0 +1,25 @@
+-- Range Accrual
+-- Accrues coupon for each observation where rate stays in [lo, hi]
+-- Final payment = notional * coupon_rate * (days_in_range / total_days)
+contract RangeAccrual {
+    let r = rate("SOFR")
+    let lo = 0.02
+    let hi = 0.05
+    let coupon_rate = 0.06
+    let notional = 1000000.0
+
+    -- Count days in range using smooth indicator
+    var days_in = 0.0
+    var total_days = 0.0
+
+    -- Indicator: 1 if lo <= r <= hi, else 0
+    let in_range = cond(r > lo, 1.0, 0.0) * cond(r < hi, 1.0, 0.0)
+    days_in := days_in + in_range
+    total_days := total_days + 1.0
+
+    -- Payment at maturity
+    let d_pay = when(2026-12-01, one(KRW))
+    let accrual_frac = cond(total_days > 0.0, days_in / total_days, 0.0)
+
+    notional * coupon_rate * accrual_frac * d_pay
+}

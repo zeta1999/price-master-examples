@@ -1,0 +1,8 @@
+{
+  "name": "AriaMCPrice/1",
+  "arguments": [{
+    "script": "contract IRSwap { let r = rate(\"SOFR\") let fixed = 0.04 let notional = 1000000.0 let cf = notional * (r - fixed) * 0.5 cf * when(2025-07-01, one(KRW)) + cf * when(2026-01-01, one(KRW)) }",
+    "spot": 100, "vol": 0.20, "rate": 0.05, "T": 1.0,
+    "num_paths": 32768, "num_steps": 252, "seed": 42, "rng": "portable"
+  }]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "AriaLSMPrice/1",
+  "arguments": [{
+    "script": "contract AmPut { let S = spot(\"X\") one(KRW) |> scale(max(100.0 - S, 0.0)) |> anytime(2025-01-01, 2026-01-01) }",
+    "spot": 100, "vol": 0.30, "rate": 0.05, "T": 1.0,
+    "num_paths": 262144, "num_steps": 252, "seed": 42,
+    "num_exercise_dates": 12, "rng": "portable"
+  }]
+}

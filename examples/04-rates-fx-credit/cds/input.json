@@ -1,0 +1,8 @@
+{
+  "name": "AriaMCPrice/1",
+  "arguments": [{
+    "script_file": "payoffs/cds.aria",
+    "spot": 100, "vol": 0.0, "rate": 0.03, "T": 1.0,
+    "num_paths": 16384, "num_steps": 64, "seed": 42, "rng": "portable"
+  }]
+}

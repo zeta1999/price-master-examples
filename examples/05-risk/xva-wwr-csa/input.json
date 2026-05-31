@@ -1,0 +1,11 @@
+{
+  "name": "AriaXVAOnContract/1",
+  "arguments": [{
+    "script_file": "payoffs/tarn.aria",
+    "spot": 100, "vol": 0.0, "rate": 0.04, "T": 2.0,
+    "num_paths": 8192, "num_steps": 96, "seed": 42, "rng": "portable",
+    "lgd": 0.50, "cpty_hazard": 0.025, "own_hazard": 0.005, "funding_spread": 0.008,
+    "threshold": 5000.0, "mta": 500.0, "wwr_correlation": 0.30,
+    "im_percentage": 0.05, "capital_charge": 0.08, "roe_target": 0.12
+  }]
+}

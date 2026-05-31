@@ -1,0 +1,17 @@
+{
+  "name": "AriaRiskCapital/1",
+  "arguments": [{
+    "method": "frtb_sa",
+    "sensitivities": [
+      {"risk_class": "IR", "bucket": 1, "type": 0, "value":  250000},
+      {"risk_class": "IR", "bucket": 2, "type": 0, "value": -180000},
+      {"risk_class": "IR", "bucket": 1, "type": 1, "value":   45000},
+      {"risk_class": "EQ", "bucket": 1, "type": 0, "value":  500000},
+      {"risk_class": "EQ", "bucket": 3, "type": 0, "value": -200000},
+      {"risk_class": "EQ", "bucket": 1, "type": 1, "value":   80000},
+      {"risk_class": "EQ", "bucket": 1, "type": 2, "value":   30000},
+      {"risk_class": "FX", "bucket": 0, "type": 0, "value":  150000},
+      {"risk_class": "CR", "bucket": 1, "type": 0, "value":  100000}
+    ]
+  }]
+}

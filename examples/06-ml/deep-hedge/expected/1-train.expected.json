@@ -1,0 +1,1 @@
+{"elapsed_ms":37.664957999999999,"layer_sizes":[4,16,16,1],"num_days":20,"num_episodes":2000,"out_model":"outputs\/deephedge_call.model.json"}

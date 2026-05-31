@@ -1,0 +1,8 @@
+{
+  "name": "AriaAADGreeks/1",
+  "arguments": [{
+    "script": "contract Call { let S = spot(\"X\") one(KRW) |> scale(max(S - 100.0, 0.0)) |> when(2026-01-01) }",
+    "spot": 100, "vol": 0.30, "rate": 0.05, "T": 1.0,
+    "num_paths": 32768, "num_steps": 252, "bump_size": 0.01, "seed": 42, "rng": "portable"
+  }]
+}

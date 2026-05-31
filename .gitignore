@@ -1,0 +1,5 @@
+# Runtime artifacts produced by examples (DNN/RL models written by train steps)
+outputs/
+# Scratch output
+/tmp_out/
+*.out.json

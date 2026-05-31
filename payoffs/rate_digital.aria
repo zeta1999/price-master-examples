@@ -1,0 +1,17 @@
+-- Rate barrier digital: pays a fixed coupon if SOFR exceeds a threshold.
+--
+-- Uses smooth_step for a numerically-stable indicator instead of a hard
+-- step function. smooth_step(x, slope, shift) = clamp((x+shift)*slope + 1, 0, 1)
+-- with shift=0 and slope=100, the transition width is ~0.01 (1% in rate).
+--
+-- payoff = coupon * 1{r > strike}  (smoothed)
+
+contract RateDigital {
+    let r = rate("SOFR")
+    let strike = 0.05
+    let coupon = 0.025
+    let notional = 1000000.0
+
+    let indicator = smooth_step(r - strike, 100.0, 0.0)
+    notional * coupon * indicator * one(KRW) |> when(2026-01-01)
+}

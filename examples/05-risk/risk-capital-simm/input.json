@@ -1,0 +1,16 @@
+{
+  "name": "AriaRiskCapital/1",
+  "arguments": [{
+    "method": "simm",
+    "sensitivities": [
+      {"risk_class": "IR", "bucket": 1, "is_vega": false, "value":  250000},
+      {"risk_class": "IR", "bucket": 2, "is_vega": false, "value": -180000},
+      {"risk_class": "IR", "bucket": 1, "is_vega": true,  "value":   45000},
+      {"risk_class": "EQ", "bucket": 1, "is_vega": false, "value":  500000},
+      {"risk_class": "EQ", "bucket": 3, "is_vega": false, "value": -200000},
+      {"risk_class": "EQ", "bucket": 1, "is_vega": true,  "value":   80000},
+      {"risk_class": "FX", "bucket": 0, "is_vega": false, "value":  150000},
+      {"risk_class": "CR", "bucket": 1, "is_vega": false, "value":  100000}
+    ]
+  }]
+}

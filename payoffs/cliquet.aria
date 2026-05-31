@@ -1,0 +1,46 @@
+-- Cliquet (Ratchet Option)
+-- Sum of capped and floored periodic returns over 4 quarters
+-- payoff = notional * sum_i( min(cap, max(floor, R_i)) )
+-- where R_i = S(t_i)/S(t_{i-1}) - 1
+contract Cliquet {
+    let S = spot("X")
+    let cap = 0.05
+    let floor = -0.02
+    let notional = 1000000.0
+
+    -- Track previous spot for return computation
+    var S_prev = 100.0
+    var total_return = 0.0
+
+    -- Quarterly observation dates
+    let d1 = when(2025-06-01, one(KRW))
+    let d2 = when(2025-12-01, one(KRW))
+    let d3 = when(2026-06-01, one(KRW))
+    let d4 = when(2026-12-01, one(KRW))
+
+    -- Period 1 return
+    let R1 = cond(S_prev > 0.01, S / S_prev - 1.0, 0.0)
+    let capped1 = min(cap, max(floor, R1))
+    total_return := total_return + capped1 * d1
+    S_prev := S_prev * (1.0 - d1) + S * d1
+
+    -- Period 2 return
+    let R2 = cond(S_prev > 0.01, S / S_prev - 1.0, 0.0)
+    let capped2 = min(cap, max(floor, R2))
+    total_return := total_return + capped2 * d2
+    S_prev := S_prev * (1.0 - d2) + S * d2
+
+    -- Period 3 return
+    let R3 = cond(S_prev > 0.01, S / S_prev - 1.0, 0.0)
+    let capped3 = min(cap, max(floor, R3))
+    total_return := total_return + capped3 * d3
+    S_prev := S_prev * (1.0 - d3) + S * d3
+
+    -- Period 4 return
+    let R4 = cond(S_prev > 0.01, S / S_prev - 1.0, 0.0)
+    let capped4 = min(cap, max(floor, R4))
+    total_return := total_return + capped4 * d4
+
+    -- Payment at final date
+    notional * total_return * d4
+}

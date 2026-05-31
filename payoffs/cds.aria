@@ -1,0 +1,33 @@
+-- Single-name CDS: protection buyer's perspective.
+--
+-- Protection leg: pay (1 - recovery) on default of the reference name
+--   credit_leg(name="ISSUER", recovery=0.40)
+--
+-- Premium leg: pay quarterly spread until default
+--   spread * dt * survival("ISSUER", t_pay)
+--
+-- Net = protection_leg - premium_leg.
+-- credit_event("ISSUER")  → 1.0 if default has occurred by this step, else 0.0
+-- survival("ISSUER", t)   → exp(-hazard * t) under the constant-hazard model
+
+contract CDS5Y {
+    let spread = 0.01
+    let notional = 1000000.0
+    let dt = 0.25
+    let recovery = 0.40
+
+    -- protection leg: discrete approximation, fires once on default
+    let prot = notional * (1.0 - recovery) * credit_event("ISSUER")
+
+    -- premium leg: 20 quarterly payments, conditioned on survival
+    let prem1  = -notional * spread * dt * survival("ISSUER", 0.25)
+    let prem2  = -notional * spread * dt * survival("ISSUER", 0.50)
+    let prem3  = -notional * spread * dt * survival("ISSUER", 0.75)
+    let prem4  = -notional * spread * dt * survival("ISSUER", 1.00)
+
+      prot * when(2026-01-01, one(KRW))
+    + prem1 * when(2025-04-01, one(KRW))
+    + prem2 * when(2025-07-01, one(KRW))
+    + prem3 * when(2025-10-01, one(KRW))
+    + prem4 * when(2026-01-01, one(KRW))
+}

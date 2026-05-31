@@ -1,0 +1,13 @@
+{
+  "name": "AriaPnLExplain/1",
+  "arguments": [{
+    "book": [
+      {"type": "swap",     "strike": 0.04, "maturity": 5, "notional": 1000000, "is_call": true},
+      {"type": "swaption", "strike": 0.04, "maturity": 4, "notional": 1000000, "is_call": true},
+      {"type": "cap",      "strike": 0.05, "maturity": 3, "notional": 1000000, "is_call": true}
+    ],
+    "curve_d0": {"0": 0.040, "1": 0.042, "5": 0.048, "10": 0.050},
+    "curve_d1": {"0": 0.041, "1": 0.043, "5": 0.049, "10": 0.051},
+    "vol_d0": 0.20, "vol_d1": 0.21
+  }]
+}

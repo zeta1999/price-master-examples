@@ -1,0 +1,8 @@
+{
+  "name": "AriaMCPrice/1",
+  "arguments": [{
+    "script_file": "payoffs/snowblade.aria",
+    "spot": 100, "vol": 0.20, "rate": 0.055, "T": 2.0,
+    "num_paths": 32768, "num_steps": 504, "seed": 42, "rng": "portable"
+  }]
+}

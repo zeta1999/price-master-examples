@@ -1,0 +1,11 @@
+{
+  "name": "AriaXVAOnContract/1",
+  "arguments": [{
+    "script": "contract Call { let S = spot(\"X\") one(KRW) |> scale(max(S - 100.0, 0.0)) |> when(2026-01-01) }",
+    "spot": 100, "vol": 0.20, "rate": 0.03, "T": 1.0,
+    "num_paths": 16384, "num_steps": 252, "seed": 42, "rng": "portable",
+    "lgd": 0.40, "cpty_hazard": 0.02, "own_hazard": 0.01, "funding_spread": 0.005,
+    "threshold": 0.0, "mta": 0.0, "wwr_correlation": 0.0,
+    "im_percentage": 0.10, "capital_charge": 0.08, "roe_target": 0.10
+  }]
+}

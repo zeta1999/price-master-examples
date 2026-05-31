@@ -1,0 +1,7 @@
+{
+  "name": "AriaRepriceDNN/1",
+  "arguments": [{
+    "model": "outputs/dnn_call.model.json",
+    "inputs": [[100.0,0.25,0.05],[105.0,0.30,0.04],[95.0,0.20,0.03],[110.0,0.35,0.06]]
+  }]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "AriaTrainDNN/1",
+  "arguments": [{
+    "script": "contract Call { let S = spot(\"X\") one(KRW) |> scale(max(S - 100.0, 0.0)) |> when(2026-01-01) }",
+    "out_model": "outputs/dnn_call.model.json",
+    "num_samples": 80, "hidden_layers": [16, 16], "epochs": 300, "lr": 0.01, "use_adam": true,
+    "T": 1.0, "num_paths": 4096, "num_steps": 64,
+    "S_min": 80, "S_max": 120, "vol_min": 0.15, "vol_max": 0.45, "r_min": 0.01, "r_max": 0.08,
+    "seed": 123
+  }]
+}

@@ -1,0 +1,57 @@
+contract KoreanAutocall3Y {
+    let basket = min(spot("KOSPI2") / 280.0, spot("SAMSUNG") / 100.0)
+
+    -- Track running minimum and termination flag
+    var pmin = 1000000.0
+    var tf = 0.0
+    pmin := min(pmin, basket)
+
+    -- Semi-annual autocall observations
+    let d1 = when(2025-06-01, one(KRW))
+    let d2 = when(2025-12-01, one(KRW))
+    let d3 = when(2026-06-01, one(KRW))
+    let d4 = when(2026-12-01, one(KRW))
+    let d5 = when(2027-06-01, one(KRW))
+    let d6 = when(2027-12-01, one(KRW))
+
+    -- Autocall trigger at each date (barrier = 90%)
+    let t1 = smooth_step(0.9 - pmin, 10.0, 0.0)
+    let et1 = min(1.0 - tf, t1)
+    tf := tf * (1.0 - d1) + min(1.0, tf + et1) * d1
+    pmin := pmin * (1.0 - d1) + 1000000.0 * d1
+
+    let t2 = smooth_step(0.9 - pmin, 10.0, 0.0)
+    let et2 = min(1.0 - tf, t2)
+    tf := tf * (1.0 - d2) + min(1.0, tf + et2) * d2
+    pmin := pmin * (1.0 - d2) + 1000000.0 * d2
+
+    let t3 = smooth_step(0.9 - pmin, 10.0, 0.0)
+    let et3 = min(1.0 - tf, t3)
+    tf := tf * (1.0 - d3) + min(1.0, tf + et3) * d3
+    pmin := pmin * (1.0 - d3) + 1000000.0 * d3
+
+    let t4 = smooth_step(0.85 - pmin, 10.0, 0.0)
+    let et4 = min(1.0 - tf, t4)
+    tf := tf * (1.0 - d4) + min(1.0, tf + et4) * d4
+    pmin := pmin * (1.0 - d4) + 1000000.0 * d4
+
+    let t5 = smooth_step(0.80 - pmin, 10.0, 0.0)
+    let et5 = min(1.0 - tf, t5)
+    tf := tf * (1.0 - d5) + min(1.0, tf + et5) * d5
+    pmin := pmin * (1.0 - d5) + 1000000.0 * d5
+
+    let t6 = smooth_step(0.75 - pmin, 10.0, 0.0)
+    let et6 = min(1.0 - tf, t6)
+    tf := tf * (1.0 - d6) + min(1.0, tf + et6) * d6
+
+    -- Coupon payments (5% per period on early termination, else accrued)
+      0.05 * et1 * d1
+    + 0.10 * et2 * d2
+    + 0.15 * et3 * d3
+    + 0.20 * et4 * d4
+    + 0.25 * et5 * d5
+    + 0.30 * et6 * d6
+
+    -- Knock-in put at maturity: if never autocalled and basket < 60%, lose
+    + (1.0 - tf) * min(basket - 0.60, 0.0) * d6
+}

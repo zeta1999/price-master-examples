@@ -1,0 +1,21 @@
+{
+  "name": "AriaMultiCurveQuery/1",
+  "arguments": [{
+    "curves": [
+      {"name": "OIS",      "swap_rates": [[1.0,0.025],[2.0,0.027],[3.0,0.029],[5.0,0.031],[10.0,0.033]]},
+      {"name": "LIBOR_3M", "swap_rates": [[1.0,0.030],[2.0,0.033],[3.0,0.035],[5.0,0.037],[10.0,0.040]]}
+    ],
+    "forwards": [
+      {"curve": "OIS",      "t1": 1.0, "t2": 1.25},
+      {"curve": "OIS",      "t1": 5.0, "t2": 5.25},
+      {"curve": "LIBOR_3M", "t1": 1.0, "t2": 1.25},
+      {"curve": "LIBOR_3M", "t1": 5.0, "t2": 5.25}
+    ],
+    "basis_spreads": [
+      {"forecast": "LIBOR_3M", "discount": "OIS", "t1": 1.0, "t2": 1.25},
+      {"forecast": "LIBOR_3M", "discount": "OIS", "t1": 2.0, "t2": 2.25},
+      {"forecast": "LIBOR_3M", "discount": "OIS", "t1": 5.0, "t2": 5.25},
+      {"forecast": "LIBOR_3M", "discount": "OIS", "t1": 9.0, "t2": 9.25}
+    ]
+  }]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "AriaDeepHedgeEvaluate/1",
+  "arguments": [{
+    "model": "outputs/deephedge_call.model.json",
+    "num_paths": 1000, "num_days": 20,
+    "spot": 100, "strike": 100, "T": 0.0794, "vol": 0.25, "rate": 0.05, "seed": 999
+  }]
+}

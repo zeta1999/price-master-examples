@@ -1,0 +1,45 @@
+-- Snowball (accumulator coupon)
+-- Coupon each period: max(prev_coupon + spread - rate, 0)
+-- Coupon ratchets up when rates are low, never goes negative
+contract Snowball {
+    let r = rate("SOFR")
+    let spread = 0.06
+    let notional = 1000000.0
+
+    var prev_coupon = 0.04
+
+    let d1 = when(2025-03-01, one(KRW))
+    let d2 = when(2025-06-01, one(KRW))
+    let d3 = when(2025-09-01, one(KRW))
+    let d4 = when(2025-12-01, one(KRW))
+    let d5 = when(2026-03-01, one(KRW))
+    let d6 = when(2026-06-01, one(KRW))
+    let d7 = when(2026-09-01, one(KRW))
+    let d8 = when(2026-12-01, one(KRW))
+
+    let cpn1 = max(prev_coupon + spread - r, 0.0) * 0.25
+    prev_coupon := prev_coupon * (1.0 - d1) + (cpn1 / 0.25) * d1
+
+    let cpn2 = max(prev_coupon + spread - r, 0.0) * 0.25
+    prev_coupon := prev_coupon * (1.0 - d2) + (cpn2 / 0.25) * d2
+
+    let cpn3 = max(prev_coupon + spread - r, 0.0) * 0.25
+    prev_coupon := prev_coupon * (1.0 - d3) + (cpn3 / 0.25) * d3
+
+    let cpn4 = max(prev_coupon + spread - r, 0.0) * 0.25
+    prev_coupon := prev_coupon * (1.0 - d4) + (cpn4 / 0.25) * d4
+
+    let cpn5 = max(prev_coupon + spread - r, 0.0) * 0.25
+    prev_coupon := prev_coupon * (1.0 - d5) + (cpn5 / 0.25) * d5
+
+    let cpn6 = max(prev_coupon + spread - r, 0.0) * 0.25
+    prev_coupon := prev_coupon * (1.0 - d6) + (cpn6 / 0.25) * d6
+
+    let cpn7 = max(prev_coupon + spread - r, 0.0) * 0.25
+    prev_coupon := prev_coupon * (1.0 - d7) + (cpn7 / 0.25) * d7
+
+    let cpn8 = max(prev_coupon + spread - r, 0.0) * 0.25
+
+    notional * (cpn1 * d1 + cpn2 * d2 + cpn3 * d3 + cpn4 * d4
+              + cpn5 * d5 + cpn6 * d6 + cpn7 * d7 + cpn8 * d8)
+}

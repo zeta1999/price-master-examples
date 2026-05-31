@@ -1,0 +1,11 @@
+{
+  "name": "AriaXVA/1",
+  "arguments": [{
+    "book": [
+      {"type": "swap",     "strike": 0.04, "maturity": 5, "notional": 1000000, "is_call": true},
+      {"type": "swaption", "strike": 0.04, "maturity": 4, "notional": 1000000, "is_call": true},
+      {"type": "cap",      "strike": 0.05, "maturity": 3, "notional": 1000000, "is_call": true}
+    ],
+    "rate": 0.04, "vol": 0.20, "hazard_rate": 0.02, "lgd": 0.4, "funding_spread": 0.005
+  }]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "AriaBookPrice/1",
+  "arguments": [{
+    "trades": [
+      {"script": "contract C1 { let S = spot(\"X\") one(KRW) |> scale(max(S - 100.0, 0.0)) |> when(2026-01-01) }", "notional": 1000000},
+      {"script": "contract C2 { let S = spot(\"X\") one(KRW) |> scale(max(S - 110.0, 0.0)) |> when(2026-01-01) }", "notional": 500000},
+      {"script": "contract P1 { let S = spot(\"X\") one(KRW) |> scale(max(90.0 - S, 0.0)) |> when(2026-01-01) }", "notional": 750000}
+    ],
+    "spot": 100, "vol": 0.25, "rate": 0.05, "T": 1.0,
+    "num_paths": 262144, "num_steps": 252, "seed": 42, "rng": "portable"
+  }]
+}

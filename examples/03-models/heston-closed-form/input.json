@@ -1,0 +1,7 @@
+{
+  "name": "AriaHestonCF/1",
+  "arguments": [{
+    "spot": 100, "strike": 100, "T": 1.0, "rate": 0.05, "q": 0.0,
+    "V0": 0.04, "kappa": 2.0, "theta": 0.04, "xi": 0.3, "rho": -0.7, "isCall": true
+  }]
+}

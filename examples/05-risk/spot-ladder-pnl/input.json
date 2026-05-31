@@ -1,0 +1,12 @@
+{
+  "name": "AriaSpotLadderPnL/1",
+  "arguments": [{
+    "positions": [
+      {"strike": 100, "T": 1.0, "isCall": true,  "notional": 1000000},
+      {"strike": 110, "T": 1.0, "isCall": true,  "notional":  500000},
+      {"strike":  90, "T": 0.5, "isCall": false, "notional":  750000}
+    ],
+    "spot_d0": 100, "spot_d1": 103, "vol_d0": 0.25, "vol_d1": 0.26, "rate": 0.05,
+    "spot_grid": [80, 85, 90, 95, 100, 105, 110, 115, 120]
+  }]
+}

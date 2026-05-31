@@ -1,0 +1,8 @@
+{
+  "name": "AriaScenario/1",
+  "arguments": [{
+    "spot": 100, "vol": 0.25, "rate": 0.05, "T": 1.0, "strike": 100, "isCall": true,
+    "spot_bumps": [-0.20, -0.10, -0.05, 0, 0.05, 0.10, 0.20],
+    "vol_bumps": [-0.05, -0.02, 0, 0.02, 0.05]
+  }]
+}

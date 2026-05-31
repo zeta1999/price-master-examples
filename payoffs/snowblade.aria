@@ -1,0 +1,55 @@
+-- Snowblade (snowball with knock-out reset)
+-- Like snowball but coupon resets to 0 if rate exceeds barrier
+-- If rate stays below barrier, coupon ratchets up; if breached, starts over
+contract Snowblade {
+    let r = rate("SOFR")
+    let spread = 0.06
+    let barrier = 0.05
+    let notional = 1000000.0
+
+    var prev_coupon = 0.04
+
+    let d1 = when(2025-03-01, one(KRW))
+    let d2 = when(2025-06-01, one(KRW))
+    let d3 = when(2025-09-01, one(KRW))
+    let d4 = when(2025-12-01, one(KRW))
+    let d5 = when(2026-03-01, one(KRW))
+    let d6 = when(2026-06-01, one(KRW))
+    let d7 = when(2026-09-01, one(KRW))
+    let d8 = when(2026-12-01, one(KRW))
+
+    -- Reset coupon to 0 if rate exceeds barrier, else accumulate
+    let alive1 = cond(r < barrier, 1.0, 0.0)
+    let cpn1 = alive1 * max(prev_coupon + spread - r, 0.0) * 0.25
+    prev_coupon := prev_coupon * (1.0 - d1) + (alive1 * cpn1 / max(0.25, 0.25)) * d1
+
+    let alive2 = cond(r < barrier, 1.0, 0.0)
+    let cpn2 = alive2 * max(prev_coupon + spread - r, 0.0) * 0.25
+    prev_coupon := prev_coupon * (1.0 - d2) + (alive2 * cpn2 / max(0.25, 0.25)) * d2
+
+    let alive3 = cond(r < barrier, 1.0, 0.0)
+    let cpn3 = alive3 * max(prev_coupon + spread - r, 0.0) * 0.25
+    prev_coupon := prev_coupon * (1.0 - d3) + (alive3 * cpn3 / max(0.25, 0.25)) * d3
+
+    let alive4 = cond(r < barrier, 1.0, 0.0)
+    let cpn4 = alive4 * max(prev_coupon + spread - r, 0.0) * 0.25
+    prev_coupon := prev_coupon * (1.0 - d4) + (alive4 * cpn4 / max(0.25, 0.25)) * d4
+
+    let alive5 = cond(r < barrier, 1.0, 0.0)
+    let cpn5 = alive5 * max(prev_coupon + spread - r, 0.0) * 0.25
+    prev_coupon := prev_coupon * (1.0 - d5) + (alive5 * cpn5 / max(0.25, 0.25)) * d5
+
+    let alive6 = cond(r < barrier, 1.0, 0.0)
+    let cpn6 = alive6 * max(prev_coupon + spread - r, 0.0) * 0.25
+    prev_coupon := prev_coupon * (1.0 - d6) + (alive6 * cpn6 / max(0.25, 0.25)) * d6
+
+    let alive7 = cond(r < barrier, 1.0, 0.0)
+    let cpn7 = alive7 * max(prev_coupon + spread - r, 0.0) * 0.25
+    prev_coupon := prev_coupon * (1.0 - d7) + (alive7 * cpn7 / max(0.25, 0.25)) * d7
+
+    let alive8 = cond(r < barrier, 1.0, 0.0)
+    let cpn8 = alive8 * max(prev_coupon + spread - r, 0.0) * 0.25
+
+    notional * (cpn1 * d1 + cpn2 * d2 + cpn3 * d3 + cpn4 * d4
+              + cpn5 * d5 + cpn6 * d6 + cpn7 * d7 + cpn8 * d8)
+}

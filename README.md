@@ -1,0 +1,83 @@
+# price-master-examples
+
+A curated, runnable set of **best-of examples** for the Sibelius / **Aria**
+quantitative pricing engine — vanilla and exotic option pricing, Greeks,
+stochastic- and rough-volatility models, rates/FX/credit, XVA, regulatory
+capital, book risk, and ML repricing/hedging — each with an explanation and a
+recorded expected output.
+
+> **This repository contains no Sibelius source code and no Sibelius binary.**
+> The examples are *inputs* (JSON command files and `.aria` payoff scripts) and
+> *documentation*. They run against a `SibeliusSaga` binary that you build
+> separately from the sibling `../Sibelius` repository — see
+> [TESTING.md](TESTING.md).
+
+## What's here
+
+```
+examples/
+  01-vanilla/          European call vs Black-Scholes, American (LSM), PDE Greeks, AAD Greeks
+  02-exotics/          Barrier, Korean autocall, TARN, snowball, worst-of, cliquet, range accrual
+  03-models/           Heston (closed form), rough Bergomi smile
+  04-rates-fx-credit/  IR swap, FX forward, credit leg, multi-curve bootstrap + pricing
+  05-risk/             XVA, SIMM / FRTB capital, book price, quote, PnL explain, spot ladder, scenario, VaR
+  06-ml/               DNN train→reprice, deep hedging (train→evaluate)
+  07-gpu/              GPU MC, GPU QMC (Sobol), GPU American LSM   (skipped if no device)
+  08-calibration/      Heston calibration, SABR calibration
+  09-vol-surface/      Arbitrage filter, cross-method price validation
+  10-time-series/      GBM path, Heston path, synthetic multi-asset market
+payoffs/               Shared .aria payoff scripts (referenced by the exotics via script_file)
+lib/validate.py        Standalone tolerant JSON comparator (no Sibelius dependency)
+run_examples.sh        Locates the binary, runs every example, diffs against goldens
+CATALOG.md             Everything the engine exposes — including what is NOT yet an example here
+TESTING.md             The validated manual: build the binary, run, expected results
+```
+
+Each example directory has an `input.json` (or numbered steps like `1-train.json`,
+`2-reprice.json`), a `README.md` explaining the maths and how to read the output,
+and an `expected/` golden recorded with the engine's **portable RNG** so the
+numbers reproduce across machines.
+
+## Quick start
+
+```bash
+# 1. Build the SibeliusSaga binary (binary-only) in the sibling repo — see TESTING.md:
+cd ../Sibelius && ./build.sh            # or the binary-only recipe in TESTING.md
+cd ../price-master-examples
+
+# 2. Run every example and diff against the recorded goldens:
+./run_examples.sh
+#    -> ../Sibelius/build_release/SibeliusSaga is auto-detected; or:
+SIBELIUS_BIN=/path/to/SibeliusSaga ./run_examples.sh
+```
+
+A green run prints `Results: N pass, 0 fail, ... ` and exits 0. GPU examples
+report `SKIP` when no CUDA/Metal device is present.
+
+## How an example runs
+
+`SibeliusSaga` takes two file arguments — an input JSON command and an output
+JSON path:
+
+```bash
+"$SIBELIUS_BIN" examples/01-vanilla/european-call-vs-bs/input.json /tmp/out.json
+cat /tmp/out.json
+# {"price":12.350920164901867,"num_paths":65536,"num_steps":252,"rng":"portable"}
+```
+
+Always run from the repository root: the exotics reference their payoff scripts
+by the relative path `payoffs/<name>.aria`, and the ML examples write their
+trained models to `outputs/`.
+
+## Reproducibility
+
+Monte-Carlo examples set `"rng": "portable"` so the recorded prices are
+bit-reproducible across operating systems and compilers. Deterministic endpoints
+(closed-form Heston, calibration, capital, scenario grids) don't depend on RNG.
+GPU examples are **structural-only** — they must run clean, but their device-
+specific numbers are not diffed (the recorded outputs were captured on macOS /
+Metal). `run_examples.sh` compares with a tolerant numeric diff (default
+relative tolerance `1e-3`); override with `ARIA_REL_TOL` / `ARIA_ABS_TOL`.
+
+See [CATALOG.md](CATALOG.md) for the full list of engine capabilities and which
+ones are not yet represented here (more examples will be added over time).

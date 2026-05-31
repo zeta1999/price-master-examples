@@ -1,0 +1,1 @@
+{"backend":"cpu","dynamics":"bs","elapsed_ms":179.165042,"in_sample_rmse":0.22994375610590284,"input_features":["S","vol","r"],"layer_sizes":[3,16,16,1],"num_samples":80,"out_model":"outputs\/dnn_call.model.json"}
