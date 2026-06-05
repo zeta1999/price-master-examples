@@ -1,16 +1,27 @@
-# price-master-examples
+<div align="center">
 
-A curated, runnable set of **best-of examples** for the Sibelius / **Aria**
-quantitative pricing engine — vanilla and exotic option pricing, Greeks,
-stochastic- and rough-volatility models, rates/FX/credit, XVA, regulatory
-capital, book risk, and ML repricing/hedging — each with an explanation and a
-recorded expected output.
+# 🎻 Price-Master Examples
 
-> **This repository contains no Sibelius source code and no Sibelius binary.**
-> The examples are *inputs* (JSON command files and `.aria` payoff scripts) and
-> *documentation*. They run against a `SibeliusSaga` binary that you build
-> separately from the sibling `../Sibelius` repository — see
-> [TESTING.md](TESTING.md).
+**Best-of, runnable examples for the _Sibelius_ / _Aria_ quantitative pricing engine — vanilla &
+exotic options, Greeks, rough vol, rates/FX/credit, XVA, regulatory capital, book risk, ML
+repricing & deep hedging — each with the maths explained and a recorded expected output.**
+
+`BINARY-ONLY` · `NO SOURCE SHIPPED` · `PORTABLE-RNG GOLDENS` · `JSON + .aria INPUTS`
+
+</div>
+
+> **This repository contains no Sibelius source code and no Sibelius binary.** The examples are
+> *inputs* (JSON command files and `.aria` payoff scripts) and *documentation*. They run against a
+> `SibeliusSaga` binary you build separately from the sibling
+> [`../Sibelius`](https://github.com/zeta1999/Sibelius) repository — see [TESTING.md](TESTING.md).
+
+```text
+   ┌──────────┐    build     ┌──────────────┐   input.json + payoffs/*.aria   ┌────────────┐
+   │ Sibelius │ ───────────▶ │ SibeliusSaga │ ◀────────────────────────────── │  examples  │
+   │ (source) │  TESTING.md  │   (binary)   │ ──────────▶  out.json  ────────▶ │  vs golden │
+   └──────────┘              └──────────────┘   portable RNG → bit-reproducible └────────────┘
+        no source / no binary in this repo  ·  you bring the engine, these show how to drive it
+```
 
 ## What's here
 
