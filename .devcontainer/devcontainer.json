@@ -1,0 +1,17 @@
+{
+  "name": "price-master-examples",
+  "build": { "dockerfile": "Dockerfile" },
+  // Cross-arch testing: set DEV_PLATFORM=linux/amd64 or linux/arm64 in your
+  // environment to pin the container architecture (otherwise the host arch is
+  // used). The image is arch-agnostic.
+  "runArgs": ["--platform=${localEnv:DEV_PLATFORM:linux/arm64}"],
+  // Build + self-check the analytics and (slow, once) the QuantLib reference,
+  // then run the must-match gate. The Sibelius MC binary is not part of this
+  // repo; mount or point SIBELIUS_BIN at one to include the MC checks.
+  "postCreateCommand": "./ci.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-vscode.cpptools", "ms-vscode.cmake-tools"]
+    }
+  }
+}
