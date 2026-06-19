@@ -1,0 +1,18 @@
+-- Arithmetic average-rate call (Asian).
+-- payoff = max( average(S) - K , 0 ) paid at maturity.
+--
+-- Averaging convention: the engine collapses every when(date) to the final
+-- step, so the average is accumulated on EVERY simulation step. With num_steps
+-- steps over [0,T] the samples land at t_i = T*i/num_steps, i = 1..num_steps,
+-- i.e. EquallySpacedFixings(num_steps, T). The analytics / QuantLib references
+-- use the SAME fixing schedule so the prices must agree.
+contract AsianArithCall {
+    let S = spot("X")
+    let K = 100.0
+    var sum = 0.0
+    var cnt = 0.0
+    -- accumulate the running arithmetic sum every step
+    sum := sum + S
+    cnt := cnt + 1.0
+    one(KRW) |> scale(max(sum / cnt - K, 0.0)) |> when(2026-01-01)
+}

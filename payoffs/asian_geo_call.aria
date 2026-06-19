@@ -1,0 +1,16 @@
+-- Geometric (multiplicative) average-rate call (Asian).
+-- payoff = max( geomean(S) - K , 0 ),  geomean(S) = exp( mean( log S ) ).
+-- Geometric averages are lognormal, so the Black-Scholes price is EXACT and
+-- the MC price must match GeometricAsianDiscrete to within Monte-Carlo error.
+-- Averaging convention: see asian_arith_call.aria (every-step accumulation,
+-- fixings at t_i = T*i/num_steps). Aria has no sqrt/pow; use log/exp.
+contract AsianGeoCall {
+    let S = spot("X")
+    let K = 100.0
+    var lsum = 0.0
+    var cnt = 0.0
+    -- accumulate the running sum of log-spot every step
+    lsum := lsum + log(S)
+    cnt := cnt + 1.0
+    one(KRW) |> scale(max(exp(lsum / cnt) - K, 0.0)) |> when(2026-01-01)
+}
