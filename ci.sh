@@ -38,7 +38,7 @@ echo "############################################################"
 
 # --- 1. formulettes analytics + unit tests ---------------------------------
 echo "== [1/3] formulettes: build + unit tests =="
-if cmake -S formulettes -B formulettes/build -G "$GEN" -DCMAKE_BUILD_TYPE=Release >/tmp/pme_f_cfg.log 2>&1 \
+if cmake -S formulettes -B formulettes/build -G "$GEN" -DCMAKE_BUILD_TYPE=Release -DFORMULETTES_TESTS=ON >/tmp/pme_f_cfg.log 2>&1 \
    && cmake --build formulettes/build -j >/tmp/pme_f_bld.log 2>&1; then
   if ./formulettes/build/TestSibeliusFormulettes "" >/tmp/pme_f_test.log 2>&1; then
     echo "   formulettes: OK"

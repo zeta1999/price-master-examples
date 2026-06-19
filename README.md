@@ -28,7 +28,7 @@ repricing & deep hedging — each with the maths explained and a recorded expect
 ```
 examples/
   01-vanilla/          European call vs Black-Scholes, American (LSM), PDE Greeks, AAD Greeks
-  02-exotics/          Barrier, Korean autocall, TARN, snowball, worst-of, cliquet, range accrual
+  02-exotics/          Barrier, Korean autocall, TARN, snowball, worst-of, cliquet, range accrual, Asian (arith/geo, BS/LV/hybrid-LV)
   03-models/           Heston (closed form), rough Bergomi smile
   04-rates-fx-credit/  IR swap, FX forward, credit leg, multi-curve bootstrap + pricing
   05-risk/             XVA, SIMM / FRTB capital, book price, quote, PnL explain, spot ladder, scenario, VaR
@@ -38,10 +38,17 @@ examples/
   09-vol-surface/      Arbitrage filter, cross-method price validation
   10-time-series/      GBM path, Heston path, synthetic multi-asset market
 payoffs/               Shared .aria payoff scripts (referenced by the exotics via script_file)
+formulettes/           Apache-2.0 closed-form analytics (vendored copy) + asian_cli
+quantlib/              QuantLib v1.38 (pinned, FetchContent) Asian reference: asian_ql
 lib/validate.py        Standalone tolerant JSON comparator (no Sibelius dependency)
+lib/compare_asian.py   Asian "must match" gate: analytics vs QuantLib vs Sibelius MC
 run_examples.sh        Locates the binary, runs every example, diffs against goldens
+run_asian_compare.sh   Builds the analytics + QuantLib refs and runs the must-match gate
+ci.sh                  Manual CI (no GitHub Actions): formulettes + QuantLib + examples
+.devcontainer/         Ubuntu 24.04 dev container (linux/amd64 + linux/arm64)
 CATALOG.md             Everything the engine exposes — including what is NOT yet an example here
 TESTING.md             The validated manual: build the binary, run, expected results
+docs/ASIAN_OPTIONS.md  Asian options: theory, conventions, and the 3-way cross-check
 ```
 
 Each example directory has an `input.json` (or numbered steps like `1-train.json`,

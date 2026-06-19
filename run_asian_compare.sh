@@ -35,7 +35,7 @@ GEN="Unix Makefiles"; command -v ninja >/dev/null 2>&1 && GEN="Ninja"
 
 echo "== building formulettes/asian_cli =="
 cmake -S formulettes -B formulettes/build -G "$GEN" -DCMAKE_BUILD_TYPE=Release \
-      -DFORMULETTES_TESTS=OFF >/dev/null && cmake --build formulettes/build --target asian_cli -j
+      -DFORMULETTES_TESTS=ON >/dev/null && cmake --build formulettes/build --target asian_cli -j
 ASIAN_CLI="$ROOT/formulettes/build/asian_cli"
 
 ASIAN_QL=""

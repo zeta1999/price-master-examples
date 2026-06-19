@@ -168,11 +168,43 @@ Per-example expected values and their interpretation are in each example's own
 
 ---
 
+## 3b. Asian options: the 3-way "must match" cross-check
+
+The Asian examples are validated against two independent analytics, not just a
+recorded golden. See [docs/ASIAN_OPTIONS.md](docs/ASIAN_OPTIONS.md) for the maths.
+
+```bash
+# Builds formulettes/asian_cli and (once, slow) QuantLib v1.38, then compares
+# the analytics, QuantLib, and Sibelius MC prices:
+SIBELIUS_BIN=../Sibelius/build_release/SibeliusSaga ./run_asian_compare.sh
+# skip the slow QuantLib build:
+./run_asian_compare.sh --no-quantlib
+```
+
+Expected: the continuous-geometric price matches between `formulettes` and
+QuantLib to ~1e-9 (both exact closed forms); the Monte-Carlo prices match the
+analytics within a documented Monte-Carlo band; a flat local-vol surface
+reproduces the Black-Scholes price. The local-vol / hybrid-LV examples are
+`structural` in `run_examples.sh` (run-clean, not golden-diffed) because their MC
+output is not bit-reproducible across platforms.
+
+### Dev container (reproducible, multi-arch)
+
+A `.devcontainer/` (Ubuntu 24.04, arch-agnostic — linux/amd64 and linux/arm64)
+builds everything and runs `ci.sh` on create. `ci.sh` is the manual CI entry
+point (no GitHub Actions): formulettes unit tests → QuantLib must-match gate →
+full example suite (if a `SibeliusSaga` binary is present). Pin the architecture
+with `DEV_PLATFORM=linux/amd64` (or `linux/arm64`).
+
+---
+
 ## 4. Troubleshooting
 
 | Symptom | Cause / fix |
 |---------|-------------|
 | `ERROR: no SibeliusSaga binary found` | Build step 1, or `export SIBELIUS_BIN=...`, or pass the path as an argument. |
+| QuantLib build is very slow the first time | Expected — it fetches + compiles QuantLib v1.38 from source once, then caches. |
+| `MUST-MATCH GATE: nothing to check` | Neither `asian_cli`, `asian_ql`, nor `SIBELIUS_BIN` was found — build them or set the path. |
 | All MC prices differ by ~0.1–1% | Your binary predates portable RNG, or you removed `"rng":"portable"`. Rebuild from current `../Sibelius`. |
 | `07-gpu/*` all `SKIP` | No CUDA/Metal device — expected; not a failure. |
 | `FAIL ... (error in output)` | The first 300 chars of the engine's error are printed; inspect the input and the engine version. |
