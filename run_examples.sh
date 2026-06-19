@@ -84,6 +84,14 @@ run_step() {
   expected="$dir/expected/$base.expected.json"
   name="${step#examples/}"; name="${name%.json}"
   case "$step" in examples/07-gpu/*) gpu=true ;; esac
+  # Examples marked structural (an `expected/.structural` file) are run for
+  # cleanliness only and not diffed against a golden — used for Monte-Carlo
+  # paths whose output is not bit-reproducible across platforms (the local-vol /
+  # hybrid-local-vol endpoints use std::normal_distribution, which differs
+  # between libstdc++ and libc++). Their numeric correctness is covered by
+  # run_asian_compare.sh instead.
+  local structural=false
+  [ -f "$dir/expected/.structural" ] && structural=true
 
   if ! "$SAGA" "$step" "$TMPOUT" >/dev/null 2>&1; then
     echo -e "${RED}FAIL${NC} $name (binary non-zero exit)"; FAIL=$((FAIL+1)); return
@@ -99,12 +107,19 @@ run_step() {
   fi
 
   if [ "$UPDATE" = true ]; then
+    if [ "$structural" = true ] || [ "$gpu" = true ]; then
+      echo -e "${YEL}SKIP${NC} $name (structural/gpu; no golden recorded)"; return
+    fi
     mkdir -p "$dir/expected"; cp "$TMPOUT" "$expected"
     echo -e "${GRN}REC ${NC} $name -> $expected"; UPD=$((UPD+1)); return
   fi
   # GPU examples are structural-only (device-dependent, no golden).
   if [ "$gpu" = true ]; then
     echo -e "${GRN}PASS${NC} $name (ran clean; GPU output not diffed)"; PASS=$((PASS+1)); return
+  fi
+  # Structural examples: ran clean above; not bit-reproducible, so not diffed.
+  if [ "$structural" = true ]; then
+    echo -e "${GRN}PASS${NC} $name (ran clean; structural, not diffed)"; PASS=$((PASS+1)); return
   fi
   if [ "$COMPARE" != true ]; then
     echo -e "${GRN}PASS${NC} $name (no-compare)"; PASS=$((PASS+1)); return
