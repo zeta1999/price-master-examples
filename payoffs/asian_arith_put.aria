@@ -1,0 +1,13 @@
+-- Arithmetic average-rate put (Asian).
+-- payoff = max( K - average(S) , 0 ) paid at maturity.
+-- Averaging convention: see asian_arith_call.aria (every-step accumulation,
+-- fixings at t_i = T*i/num_steps).
+contract AsianArithPut {
+    let S = spot("X")
+    let K = 100.0
+    var sum = 0.0
+    var cnt = 0.0
+    sum := sum + S
+    cnt := cnt + 1.0
+    one(KRW) |> scale(max(K - sum / cnt, 0.0)) |> when(2026-01-01)
+}

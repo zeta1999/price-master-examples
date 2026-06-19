@@ -1,0 +1,23 @@
+-- Composite (compo) arithmetic Asian call on a foreign equity — the showcase
+-- for the hybrid local-vol model (EQ local-vol x FX local-vol, correlated).
+--
+-- payoff (domestic) = max( average(ASSET) * FX_T - K , 0 )
+--
+-- The equity ASSET is averaged over every step (t_i = T*i/num_steps); the
+-- terminal FX rate converts the foreign average into the domestic currency.
+-- The hybrid_lv engine evolves ASSET and FX as two correlated local-vol
+-- diffusions and applies the quanto drift correction -rho*sigS*sigX to the
+-- equity. There is no simple closed form, so this example is validated by
+-- running cleanly + internal consistency, not by an analytics match.
+--
+-- Requires the AriaMCPriceLV/1 endpoint with "dynamics":"hybrid_lv" (CPU only).
+contract AsianCompoCall {
+    let S = spot("ASSET")
+    let FX = spot("FX")
+    let K = 100.0
+    var sum = 0.0
+    var cnt = 0.0
+    sum := sum + S
+    cnt := cnt + 1.0
+    one(KRW) |> scale(max(sum / cnt * FX - K, 0.0)) |> when(2026-01-01)
+}

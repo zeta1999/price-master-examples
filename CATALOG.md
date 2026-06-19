@@ -14,14 +14,15 @@ not at source.
 
 ## JSON CLI endpoints
 
-The engine exposes 31 JSON command endpoints (called `Name/1`). Each takes
+The engine exposes 32 JSON command endpoints (called `Name/1`). Each takes
 `{"name": "<Endpoint>/1", "arguments": [ { ... } ]}` and returns a JSON object.
 
 ### Pricing — Monte Carlo / PDE / closed form
 
 | Endpoint | Status | Notes |
 |----------|--------|-------|
-| `AriaMCPrice/1` | ✔ example | CPU Monte Carlo on an Aria contract. Used by european-call, barrier, all exotics, ir-swap, fx-forward, credit-leg. |
+| `AriaMCPrice/1` | ✔ example | CPU Monte Carlo on an Aria contract. Used by european-call, barrier, all exotics (incl. Asian), ir-swap, fx-forward, credit-leg. |
+| `AriaMCPriceLV/1` | ✔ example | CPU Monte Carlo under a selectable model: `dynamics` = `bs` \| `dupire` (local vol) \| `hybrid_lv` (EQ×FX local vol, quanto). `02-exotics/asian-arithmetic-localvol`, `asian-quanto-hybridlv`. |
 | `AriaGPUPrice/1` | ✔ example | GPU Monte Carlo (CUDA/Metal). `07-gpu/gpu-mc-price`. Supports `"deterministic"` and `"antithetic"`. |
 | `AriaQMCPrice/1` | ✔ example | GPU quasi-Monte-Carlo (Sobol). `07-gpu/gpu-qmc-price`. |
 | `AriaLSMPrice/1` | ✔ example | Longstaff-Schwartz American MC (auto GPU). `01-vanilla/american-put-lsm`, `07-gpu/gpu-lsm-american`. |
@@ -84,7 +85,10 @@ The engine exposes 31 JSON command endpoints (called `Name/1`). Each takes
 
 Shipped and used as examples: `korean_autocall_3y`, `worst_of_autocall`,
 `tarn`, `snowball`, `snowblade` (`02-exotics`), `cds`, `rate_digital`
-(`04-rates-fx-credit`), `cliquet`, `range_accrual` (`02-exotics`). The engine's
+(`04-rates-fx-credit`), `cliquet`, `range_accrual`,
+`asian_{arith,geo}_{call,put}`, `asian_quanto_arith_call` (`02-exotics`; see
+[docs/ASIAN_OPTIONS.md](docs/ASIAN_OPTIONS.md) — priced 3 ways and cross-checked
+against the Apache `formulettes` analytics and QuantLib v1.38). The engine's
 own test corpus additionally includes payoff scripts not yet mirrored here —
 **✱ backlog**: `quanto_call`, `fx_call`, `ir_swap_dualleg`, `period_schedule`,
 `daycount_demo`. These exercise day-count conventions, multi-leg IR, and

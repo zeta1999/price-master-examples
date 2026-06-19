@@ -1,0 +1,13 @@
+-- Geometric (multiplicative) average-rate put (Asian).
+-- payoff = max( K - geomean(S) , 0 ),  geomean(S) = exp( mean( log S ) ).
+-- EXACT Black-Scholes price; MC must match GeometricAsianDiscrete.
+-- Averaging convention: see asian_geo_call.aria.
+contract AsianGeoPut {
+    let S = spot("X")
+    let K = 100.0
+    var lsum = 0.0
+    var cnt = 0.0
+    lsum := lsum + log(S)
+    cnt := cnt + 1.0
+    one(KRW) |> scale(max(K - exp(lsum / cnt), 0.0)) |> when(2026-01-01)
+}

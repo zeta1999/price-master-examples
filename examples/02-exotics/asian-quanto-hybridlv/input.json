@@ -1,0 +1,12 @@
+{
+  "name": "AriaMCPriceLV/1",
+  "arguments": [{
+    "script_file": "payoffs/asian_quanto_arith_call.aria",
+    "dynamics": "hybrid_lv",
+    "spot": 100, "rate": 0.05, "T": 1.0, "fx_rate": 1.0,
+    "num_paths": 400000, "num_steps": 252, "seed": 42,
+    "eq_atm": 0.20, "eq_skew": 0.0, "eq_curv": 0.0, "S0_anchor": 100,
+    "fx_atm": 0.10, "fx_skew": 0.0, "fx_curv": 0.0, "X0_anchor": 1.0,
+    "correlation": -0.30
+  }]
+}

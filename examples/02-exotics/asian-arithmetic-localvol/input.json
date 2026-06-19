@@ -1,0 +1,14 @@
+{
+  "name": "AriaMCPriceLV/1",
+  "arguments": [{
+    "script_file": "payoffs/asian_arith_call.aria",
+    "dynamics": "dupire",
+    "spot": 100, "rate": 0.05, "T": 1.0,
+    "num_paths": 400000, "num_steps": 252, "seed": 42,
+    "surface": {
+      "t_grid": [0.0, 2.0],
+      "logS_grid": [3.0, 6.2],
+      "vol": [[0.20, 0.20], [0.20, 0.20]]
+    }
+  }]
+}
