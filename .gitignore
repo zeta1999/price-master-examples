@@ -3,3 +3,4 @@ outputs/
 # Scratch output
 /tmp_out/
 *.out.json
+build/
