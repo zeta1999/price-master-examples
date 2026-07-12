@@ -1,0 +1,9 @@
+{
+  "cap": { "generic_mc_paths": 16384, "note": "PDE and recognized vanilla payoffs (vanilla/barrier/asian/american/lookback) are unrestricted" },
+  "split_bytes": 30000000,
+  "reassemble": "run bin/reassemble.sh (or run_examples.sh auto-reassembles) to concatenate the .partNN chunks back into each binary; verified against sha256",
+  "binaries": [
+    { "name": "SibeliusSaga-linux-amd64-cuda", "platform": "linux-amd64-cuda", "sha256": "1b08136895114900fdf97513e56bf008c1be99a9729d916a64e633aba3ef9939", "bytes": 103775072, "parts": ["SibeliusSaga-linux-amd64-cuda.part00","SibeliusSaga-linux-amd64-cuda.part01","SibeliusSaga-linux-amd64-cuda.part02","SibeliusSaga-linux-amd64-cuda.part03"] },
+    { "name": "SibeliusSaga-linux-amd64", "platform": "linux-amd64", "sha256": "d5e01482cef9704b2ef9a28203ad3bbde6708debbc59b819cc765c04527d2d62", "bytes": 99669224, "parts": ["SibeliusSaga-linux-amd64.part00","SibeliusSaga-linux-amd64.part01","SibeliusSaga-linux-amd64.part02","SibeliusSaga-linux-amd64.part03"] }
+  ]
+}

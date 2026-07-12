@@ -3,6 +3,6 @@
   "arguments": [{
     "script_file": "payoffs/korean_autocall_3y.aria",
     "spot": 100, "vol": 0.25, "rate": 0.03, "T": 3.0,
-    "num_paths": 65536, "num_steps": 756, "seed": 42, "rng": "portable"
+    "num_paths": 16384, "num_steps": 756, "seed": 42, "rng": "portable"
   }]
 }

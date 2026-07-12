@@ -4,3 +4,8 @@ outputs/
 /tmp_out/
 *.out.json
 build/
+# Reassembled demo binaries are build products — track only the split .part
+# chunks + .sha256 + reassemble.sh, never the concatenated ~100 MB binary.
+bin/SibeliusSaga-*
+!bin/SibeliusSaga-*.part*
+!bin/SibeliusSaga-*.sha256

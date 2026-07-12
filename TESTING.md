@@ -29,10 +29,24 @@ checkout produces a green run. It has three parts:
 
 ---
 
-## 1. Build the binary (binary-only)
+## 1. Get a binary
+
+### Option A — use a prebuilt demo binary (no build)
+
+This repo ships ready-to-run **demo** binaries in [`bin/`](bin/) for common
+platforms (`linux-amd64`, `linux-amd64-cuda`, `linux-arm64`, and — built on a
+Mac — `macos-arm64-metal`). `run_examples.sh` auto-detects the one matching your
+platform, so you can skip straight to [§2](#2-run-the-examples). These binaries
+cap **generic scripted** Monte-Carlo at 16,384 paths; PDE and the recognized
+vanilla payoff families (vanilla/barrier/asian/american/lookback) are
+unrestricted — see [`bin/README.md`](bin/README.md).
+
+### Option B — build the binary yourself (binary-only)
 
 The examples only need the `SibeliusSaga` CLI target — not the test binary.
-From the engine repo:
+A source build is **uncapped** (the demo cap is a build option,
+`-DSIBELIUS_DEMO=ON`, that the `bin/` binaries were built with; a plain build
+leaves it OFF). From the engine repo:
 
 ```bash
 cd ../Sibelius

@@ -12,9 +12,29 @@ not at source.
 
 ---
 
+## Demo binaries & capacity limits
+
+The prebuilt binaries in [`bin/`](bin/) are **demo** builds. They are fully
+accurate except for one limit: **generic scripted Monte-Carlo is capped at
+16,384 paths** (`AriaMCPrice/1`, `AriaMCPriceLV/1`, `AriaGPUPrice/1`,
+`AriaQMCPrice/1` when given an arbitrary user script, and `AriaBookPrice/1`
+unless every trade in the book is a recognized payoff). **PDE is never capped**,
+and the **recognized vanilla payoff families — vanilla European, barrier, asian,
+american, lookback — are never capped**, at full accuracy, under any model
+(Black-Scholes, Dupire local-vol, hybrid-LV). Capped replies carry
+`"demo_capped": true` and `"num_paths_requested"`. Full details, and a
+copy-paste demonstration, in [`bin/README.md`](bin/README.md).
+
+Consequences visible in this repo: the recognized-payoff examples (european
+call, barrier, the `asian-*`, `lookback-floating`, `barrier-localvol`) run at
+their full requested path counts; the other scripted exotics (autocall, TARN,
+snowball, cliquet, worst-of, range-accrual) and the rate/FX/credit MC examples
+run at the 16,384-path demo ceiling, so their inputs and goldens are set there
+(and are reproducible on a full engine build too).
+
 ## JSON CLI endpoints
 
-The engine exposes 32 JSON command endpoints (called `Name/1`). Each takes
+The engine exposes 33 JSON command endpoints (called `Name/1`). Each takes
 `{"name": "<Endpoint>/1", "arguments": [ { ... } ]}` and returns a JSON object.
 
 ### Pricing — Monte Carlo / PDE / closed form
@@ -25,7 +45,8 @@ The engine exposes 32 JSON command endpoints (called `Name/1`). Each takes
 | `AriaMCPriceLV/1` | ✔ example | CPU Monte Carlo under a selectable model: `dynamics` = `bs` \| `dupire` (local vol) \| `hybrid_lv` (EQ×FX local vol, quanto). `02-exotics/asian-arithmetic-localvol`, `asian-quanto-hybridlv`. |
 | `AriaGPUPrice/1` | ✔ example | GPU Monte Carlo (CUDA/Metal). `07-gpu/gpu-mc-price`. Supports `"deterministic"` and `"antithetic"`. |
 | `AriaQMCPrice/1` | ✔ example | GPU quasi-Monte-Carlo (Sobol). `07-gpu/gpu-qmc-price`. |
-| `AriaLSMPrice/1` | ✔ example | Longstaff-Schwartz American MC (auto GPU). `01-vanilla/american-put-lsm`, `07-gpu/gpu-lsm-american`. |
+| `AriaLSMPrice/1` | ✔ example | Longstaff-Schwartz American MC (auto GPU), **Black-Scholes** dynamics. `01-vanilla/american-put-lsm`, `07-gpu/gpu-lsm-american`. |
+| `AriaPDEPriceLV/1` | ✔ example | Vanilla European/**American** PDE under **local volatility** (flat scalar or Dupire surface). Deterministic (uncapped). Returns price, european leg + early-exercise premium. `01-vanilla/american-put-localvol`. |
 | `AriaHestonCF/1` | ✔ example | Heston via characteristic-function / Fourier. `03-models/heston-closed-form`. |
 | `AriaRoughVolPrice/1` | ✔ example | Rough Bergomi (rBergomi) MC smile. `03-models/rough-vol-smile`. |
 | `AriaMultiCurvePrice/1` | ✔ example | Pricing under a bootstrapped OIS/forecast curve. `04-.../multicurve-price-call`. |
@@ -53,7 +74,7 @@ The engine exposes 32 JSON command endpoints (called `Name/1`). Each takes
 | `AriaXVAOnContract/1` | ✔ example | CVA/DVA/FVA/MVA/KVA + PFE on an Aria contract. `05-risk/xva-vanilla-call`, plus a wrong-way-risk + CSA-collateral variant `05-risk/xva-wwr-csa`. |
 | `AriaXVA/1` | ✔ example | Book/portfolio-level XVA (distinct from the on-contract one). `05-risk/xva-book`. |
 | `AriaRiskCapital/1` | ✔ example | ISDA SIMM and FRTB-SA. `05-risk/risk-capital-simm`, `risk-capital-frtb-sa`. FRTB-IMA variant is backlog (fixture `aria_riskcap_frtb_ima`). |
-| `AriaBookPrice/1` | ✔ example | Multi-trade book PV + per-trade PVs (+optional PFE). `05-risk/book-price`. |
+| `AriaBookPrice/1` | ✔ example | Multi-trade book PV + per-trade PVs (+optional PFE). `05-risk/book-price`. Demo cap applies unless every trade is a recognized payoff. |
 | `AriaQuotePrice/1` | ✔ example | Two-way quote from hedging costs. `05-risk/quote-price`. |
 | `AriaPnLExplain/1` | ✔ example | Day-over-day PnL attribution (rates book). `05-risk/pnl-explain`. A multi-asset (IR+CR+FX) variant is backlog (fixture `aria_pnl_explain_multi`). |
 | `AriaSpotLadderPnL/1` | ✔ example | Spot-ladder PnL explain across a spot grid. `05-risk/spot-ladder-pnl`. |
