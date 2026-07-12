@@ -4,7 +4,7 @@
     "script_file": "payoffs/asian_arith_call.aria",
     "dynamics": "dupire",
     "spot": 100, "rate": 0.05, "T": 1.0,
-    "num_paths": 400000, "num_steps": 252, "seed": 42,
+    "num_paths": 400000, "num_steps": 252, "seed": 42, "rng": "portable",
     "surface": {
       "t_grid": [0.0, 2.0],
       "logS_grid": [3.0, 6.2],

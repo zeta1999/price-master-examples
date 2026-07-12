@@ -1,4 +1,0 @@
-This example uses AriaMCPriceLV (std::normal_distribution); its MC output is not
-bit-reproducible across platforms, so it is run for cleanliness only and not
-diffed. Numeric correctness is checked by run_asian_compare.sh (flat local-vol
-must reproduce the Black-Scholes analytic within Monte-Carlo error).

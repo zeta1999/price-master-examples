@@ -1,0 +1,6 @@
+# AriaMCPriceLV with rng="portable": bit-reproducible on a fixed arch, and
+# agrees to ~1e-5 relative across x86_64/arm64 (Acklam inverse-CDF over the
+# portable mt19937 stream; only libm exp() in the path differs). Golden recorded
+# on macOS-arm64; this rel tolerance covers the cross-arch residual with headroom.
+rel=1e-4
+abs=1e-6

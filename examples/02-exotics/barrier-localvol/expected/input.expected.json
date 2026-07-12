@@ -1,1 +1,1 @@
-{"dynamics":"dupire","elapsed_ms":654.08327199999997,"num_paths":100000,"num_steps":252,"price":13.438201767238318}
+{"dynamics":"dupire","elapsed_ms":7723.085333,"num_paths":1000000,"num_steps":252,"price":13.385071301609271,"rng":"portable"}

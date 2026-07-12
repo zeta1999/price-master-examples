@@ -1,0 +1,13 @@
+{
+  "name": "AriaPDEPriceLV/1",
+  "arguments": [{
+    "spot": 100, "strike": 100, "rate": 0.05, "T": 1.0,
+    "isCall": true, "lower_barrier": 80,
+    "pde_nx": 1201, "pde_nsigma": 5,
+    "surface": {
+      "t_grid": [0.0, 2.0],
+      "logS_grid": [3.0, 6.2],
+      "vol": [[0.30, 0.30], [0.30, 0.30]]
+    }
+  }]
+}

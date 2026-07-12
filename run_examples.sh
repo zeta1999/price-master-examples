@@ -155,8 +155,21 @@ run_step() {
   if [ ! -f "$expected" ]; then
     echo -e "${YEL}NEW ${NC} $name (no golden; run --update to record)"; NEW=$((NEW+1)); return
   fi
-  if python3 "$VALIDATE" "$TMPOUT" "$expected" --rel-tol "$REL_TOL" --abs-tol "$ABS_TOL"; then
-    echo -e "${GRN}PASS${NC} $name"; PASS=$((PASS+1))
+  # Per-example tolerance override: an `expected/.tolerance` file with
+  # `rel=<x>` and/or `abs=<y>` lines loosens the global tolerance for this one
+  # example. Used for Monte-Carlo examples (e.g. rng="portable" local-vol) whose
+  # goldens are reproducible on a fixed arch but drift ~1e-5 across x86_64/arm64.
+  local rel="$REL_TOL" abs="$ABS_TOL" tolnote=""
+  if [ -f "$dir/expected/.tolerance" ]; then
+    local r a
+    r="$(grep -E '^rel=' "$dir/expected/.tolerance" | tail -1 | cut -d= -f2 | tr -d '[:space:]')"
+    a="$(grep -E '^abs=' "$dir/expected/.tolerance" | tail -1 | cut -d= -f2 | tr -d '[:space:]')"
+    [ -n "$r" ] && rel="$r"
+    [ -n "$a" ] && abs="$a"
+    tolnote=" (tol rel=$rel abs=$abs)"
+  fi
+  if python3 "$VALIDATE" "$TMPOUT" "$expected" --rel-tol "$rel" --abs-tol "$abs"; then
+    echo -e "${GRN}PASS${NC} $name$tolnote"; PASS=$((PASS+1))
   else
     echo -e "${RED}FAIL${NC} $name (diff vs golden above)"; FAIL=$((FAIL+1))
   fi

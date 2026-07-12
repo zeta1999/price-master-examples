@@ -1,0 +1,12 @@
+{
+  "name": "AriaPDEPriceAsianLV/1",
+  "arguments": [{
+    "spot": 100, "strike": 100, "rate": 0.05, "T": 1.0,
+    "isCall": true, "pde_nx": 601, "pde_ni": 601, "pde_nsigma": 5,
+    "surface": {
+      "t_grid": [0.0, 2.0],
+      "logS_grid": [3.0, 6.2],
+      "vol": [[0.20, 0.20], [0.20, 0.20]]
+    }
+  }]
+}
