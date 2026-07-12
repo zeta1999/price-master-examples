@@ -1,0 +1,8 @@
+{
+  "name": "AriaMCPrice/1",
+  "arguments": [{
+    "script_file": "payoffs/lookback_float_call.aria",
+    "spot": 100, "vol": 0.25, "rate": 0.05, "T": 1.0,
+    "num_paths": 100000, "num_steps": 252, "seed": 42, "rng": "portable"
+  }]
+}

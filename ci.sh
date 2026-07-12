@@ -58,7 +58,22 @@ else
   echo "   compare gate: FAILED"; fail=1
 fi
 
+# --- 2b. shipped demo binaries: reassemble + verify sha256 -----------------
+# Deterministic on any platform with sha256sum/shasum; skipped if no parts.
+echo "== [2b] bin/ split demo binaries: reassemble + sha256 =="
+if ls bin/SibeliusSaga-*.part00 >/dev/null 2>&1; then
+  if ( cd bin && ./reassemble.sh ); then
+    echo "   bin/ reassembly: OK"
+  else
+    echo "   bin/ reassembly: FAILED"; fail=1
+  fi
+else
+  echo "   bin/ reassembly: SKIP (no split parts present)"
+fi
+
 # --- 3. full example suite (needs SibeliusSaga) ----------------------------
+# Prefer an explicit/locally-built binary; otherwise fall back to the shipped
+# demo binary in bin/ (run_examples.sh auto-detects + reassembles it).
 echo "== [3/3] example suite (run_examples.sh) =="
 SAGA=""
 for cand in "${SIBELIUS_BIN:-}" \
@@ -68,6 +83,13 @@ for cand in "${SIBELIUS_BIN:-}" \
 done
 if [ -n "$SAGA" ]; then
   if SIBELIUS_BIN="$SAGA" ./run_examples.sh; then
+    echo "   example suite: OK"
+  else
+    echo "   example suite: FAILED"; fail=1
+  fi
+elif ls bin/SibeliusSaga-*.part00 >/dev/null 2>&1; then
+  echo "   (using shipped demo binary from bin/)"
+  if ./run_examples.sh; then
     echo "   example suite: OK"
   else
     echo "   example suite: FAILED"; fail=1

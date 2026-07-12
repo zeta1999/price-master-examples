@@ -6,14 +6,18 @@
 exotic options, Greeks, rough vol, rates/FX/credit, XVA, regulatory capital, book risk, ML
 repricing & deep hedging — each with the maths explained and a recorded expected output.**
 
-`BINARY-ONLY` · `NO SOURCE SHIPPED` · `PORTABLE-RNG GOLDENS` · `JSON + .aria INPUTS`
+`PREBUILT DEMO BINARIES` · `NO SOURCE SHIPPED` · `PORTABLE-RNG GOLDENS` · `JSON + .aria INPUTS`
 
 </div>
 
-> **This repository contains no Sibelius source code and no Sibelius binary.** The examples are
-> *inputs* (JSON command files and `.aria` payoff scripts) and *documentation*. They run against a
-> `SibeliusSaga` binary you build separately from the sibling
-> [`../Sibelius`](https://github.com/zeta1999/Sibelius) repository — see [TESTING.md](TESTING.md).
+> **This repository contains no Sibelius source code.** The examples are *inputs* (JSON command
+> files and `.aria` payoff scripts) and *documentation*. It also ships ready-to-run **demo**
+> `SibeliusSaga` binaries in [`bin/`](bin/) (Linux amd64/arm64 ± CUDA, macOS arm64/Metal) so you
+> can run everything without building — these cap *generic scripted* Monte-Carlo at 16,384 paths,
+> while PDE and the recognized vanilla payoffs (vanilla/barrier/asian/american/lookback) stay
+> unrestricted ([bin/README.md](bin/README.md)). You can also build an uncapped binary yourself
+> from the sibling [`../Sibelius`](https://github.com/zeta1999/Sibelius) repo — see
+> [TESTING.md](TESTING.md).
 
 ```text
    ┌──────────┐    build     ┌──────────────┐   input.json + payoffs/*.aria   ┌────────────┐
@@ -28,7 +32,7 @@ repricing & deep hedging — each with the maths explained and a recorded expect
 ```
 examples/
   01-vanilla/          European call vs Black-Scholes, American (LSM), PDE Greeks, AAD Greeks
-  02-exotics/          Barrier, Korean autocall, TARN, snowball, worst-of, cliquet, range accrual, Asian (arith/geo, BS/LV/hybrid-LV)
+  02-exotics/          Barrier (BS + local-vol), lookback, Korean autocall, TARN, snowball, worst-of, cliquet, range accrual, Asian (arith/geo, BS/LV/hybrid-LV)
   03-models/           Heston (closed form), rough Bergomi smile
   04-rates-fx-credit/  IR swap, FX forward, credit leg, multi-curve bootstrap + pricing
   05-risk/             XVA, SIMM / FRTB capital, book price, quote, PnL explain, spot ladder, scenario, VaR

@@ -1,0 +1,8 @@
+-- Fixed-strike lookback call: payoff = max(max_t S - K, 0).
+contract LookbackFixedCall {
+    let S = spot("X")
+    let K = 100.0
+    var mx = 0.0
+    mx := cond(S > mx, S, mx)
+    one(KRW) |> scale(max(mx - K, 0.0)) |> when(2026-01-01)
+}

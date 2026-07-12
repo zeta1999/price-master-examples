@@ -3,6 +3,6 @@
   "arguments": [{
     "script_file": "payoffs/range_accrual.aria",
     "spot": 100, "vol": 0.20, "rate": 0.04, "T": 2.0,
-    "num_paths": 32768, "num_steps": 504, "seed": 42, "rng": "portable"
+    "num_paths": 16384, "num_steps": 504, "seed": 42, "rng": "portable"
   }]
 }

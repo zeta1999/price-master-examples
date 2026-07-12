@@ -1,0 +1,10 @@
+-- Floating-strike lookback call: payoff = S_T - min_t S  (>= 0 by construction).
+-- `mn` accumulates the running minimum spot over the simulated fixing dates
+-- (t_i = T*i/num_steps), seeded with a large sentinel so the first step sets it.
+-- Recognized lookback payoff => exempt from the demo Monte-Carlo path cap.
+contract LookbackFloatCall {
+    let S = spot("X")
+    var mn = 1000000.0
+    mn := cond(S < mn, S, mn)
+    one(KRW) |> scale(max(S - mn, 0.0)) |> when(2026-01-01)
+}

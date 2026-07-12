@@ -3,6 +3,6 @@
   "arguments": [{
     "script_file": "payoffs/worst_of_autocall.aria",
     "spot": 100, "vol": 0.25, "rate": 0.03, "T": 2.0,
-    "num_paths": 32768, "num_steps": 504, "seed": 42, "rng": "portable"
+    "num_paths": 16384, "num_steps": 504, "seed": 42, "rng": "portable"
   }]
 }

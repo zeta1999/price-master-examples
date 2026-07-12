@@ -45,10 +45,38 @@ for a in "$@"; do
 done
 
 # --- locate the binary ---
+# Prefer a pre-built demo binary shipped in bin/ that matches this platform,
+# then fall back to a locally built ../Sibelius binary. Platform tag mirrors
+# Sibelius/build-demos.sh: SibeliusSaga-<os>-<arch>[-cuda|-metal].
+detect_bin_candidates() {
+  local os arch
+  case "$(uname -s)" in Darwin) os=macos ;; *) os=linux ;; esac
+  case "$(uname -m)" in x86_64|amd64) arch=amd64 ;; aarch64|arm64) arch=arm64 ;; *) arch="$(uname -m)" ;; esac
+  # A CUDA build is preferable only when an NVIDIA device is actually present.
+  if [ "$os" = linux ] && [ "$arch" = amd64 ] && command -v nvidia-smi >/dev/null 2>&1 && nvidia-smi >/dev/null 2>&1; then
+    echo "$ROOT/bin/SibeliusSaga-linux-amd64-cuda"
+  fi
+  if [ "$os" = macos ] && [ "$arch" = arm64 ]; then
+    echo "$ROOT/bin/SibeliusSaga-macos-arm64-metal"
+  fi
+  echo "$ROOT/bin/SibeliusSaga-$os-$arch"
+}
+
 SAGA=""
 for cand in "${SIBELIUS_BIN:-}" "$BIN_ARG" \
+            $(detect_bin_candidates) \
             "$ROOT/../Sibelius/build_release/SibeliusSaga" \
             "$ROOT/../Sibelius/build_metal/SibeliusSaga"; do
+  # A bin/ binary may be shipped as split .partNN chunks — reassemble on demand.
+  if [ -n "$cand" ] && [ ! -x "$cand" ] && ls "$cand".part* >/dev/null 2>&1; then
+    cat "$cand".part* > "$cand" && chmod +x "$cand"
+    if [ -f "$cand.sha256" ]; then
+      if command -v sha256sum >/dev/null 2>&1; then got="$(sha256sum "$cand" | cut -d' ' -f1)"
+      elif command -v shasum >/dev/null 2>&1; then got="$(shasum -a 256 "$cand" | cut -d' ' -f1)"
+      else got=""; fi
+      [ -z "$got" ] || [ "$got" = "$(cat "$cand.sha256")" ] || echo "WARN: $cand sha256 mismatch after reassembly" >&2
+    fi
+  fi
   if [ -n "$cand" ] && [ -x "$cand" ]; then SAGA="$cand"; break; fi
 done
 if [ -z "$SAGA" ]; then
