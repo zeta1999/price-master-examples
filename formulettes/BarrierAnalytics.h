@@ -228,6 +228,31 @@ namespace Sibelius {
         }
     }
 
-    // Broadie Glasserman approx
+    // ------------------------------------------------------------------------
+    // Broadie–Glasserman–Kou (1997) continuity correction for a DISCRETELY
+    // monitored barrier with `m` equally-spaced monitoring dates over (0, T].
+    //
+    //   price_discrete(H)  ≈  price_continuous( H · exp(±β σ √(T/m)) ),
+    //   β = −ζ(1/2)/√(2π) ≈ 0.5826.
+    //
+    // The barrier is shifted AWAY from the spot (UP barriers up, DOWN barriers
+    // down) because a discretely sampled path breaches less often than a
+    // continuously monitored one. Error is O(1/√m) smaller than plugging the raw
+    // barrier into the continuous Reiner–Rubinstein formula. Ref: Broadie,
+    // Glasserman & Kou, "A Continuity Correction for Discrete Barrier Options",
+    // Mathematical Finance 7(4), 1997.
+    inline bool _isUpBarrier(BarrierType bt) {
+        return bt == UOC || bt == UOP || bt == UIC || bt == UIP;
+    }
+
+    inline double BarrierOptionDiscrete(BarrierType bt, double S, double X, double H,
+                                        double K, double b, double r, double T,
+                                        double sigma, int m) {
+        if (m <= 0) return BarrierOption(bt, S, X, H, K, b, r, T, sigma);
+        const double beta = 0.5825971579390106; // −ζ(1/2)/√(2π)
+        const double shift = std::exp(beta * sigma * std::sqrt(T / static_cast<double>(m)));
+        const double Hadj = _isUpBarrier(bt) ? H * shift : H / shift;
+        return BarrierOption(bt, S, X, Hadj, K, b, r, T, sigma);
+    }
 
 }

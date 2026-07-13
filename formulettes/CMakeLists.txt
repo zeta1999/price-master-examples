@@ -11,9 +11,13 @@ if(NOT CMAKE_BUILD_TYPE)
   set(CMAKE_BUILD_TYPE Release)
 endif()
 
-# The analytics are header-only; asian_cli only needs the headers in this dir.
+# The analytics are header-only; the *_cli tools only need the headers here.
 add_executable(asian_cli asian_cli.cpp)
 target_include_directories(asian_cli PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+
+# barrier_cli: continuous Reiner–Rubinstein + Broadie–Glasserman–Kou discrete.
+add_executable(barrier_cli barrier_cli.cpp)
+target_include_directories(barrier_cli PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 
 # Optional: build the upstream test harness too, so `ci.sh` can run the same
 # analytics unit tests that ship in the Sibelius repo (incl. the Asian tests).
