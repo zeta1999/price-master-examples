@@ -45,3 +45,9 @@ endif()
 
 add_executable(asian_ql asian_ql.cpp)
 target_link_libraries(asian_ql PRIVATE ${QL_TARGET})
+
+# curve_ql — European prices + discount factors under a NON-FLAT term structure.
+# The external absolute reference for yield-curve pricing (the formulettes
+# analytics are flat-rate only and cannot anchor a curve).
+add_executable(curve_ql curve_ql.cpp)
+target_link_libraries(curve_ql PRIVATE ${QL_TARGET})
