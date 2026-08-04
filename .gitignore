@@ -9,3 +9,5 @@ build/
 bin/SibeliusSaga-*
 !bin/SibeliusSaga-*.part*
 !bin/SibeliusSaga-*.sha256
+# Local scratch notes, not for committing
+fixes/
