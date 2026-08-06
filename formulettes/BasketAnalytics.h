@@ -212,9 +212,14 @@ namespace Sibelius {
         double y2 = (std::log(S2/X) + (b2 + sigma2*sigma2/2.0)*T) / (sigma2 * std::sqrt(T));
         double d = (std::log(S1/S2) + (b1 - b2 + sigma*sigma/2.0)*T) / (sigma * std::sqrt(T));
 
+        // Stulz: the strike term is SUBTRACTED (Haug p. 211, eq. for cmin).
+        // This carried a + for the X term until 2026-08-06; the parity test
+        // cmin + cmax = c(S1) + c(S2) in TestBasketAnalytics.cpp pins it now
+        // (the bug produced cmin = 73.89 where the true ATM worst-of is 4.81,
+        // caught by an independent 2-factor Monte-Carlo cross-check).
         double cmin = S1 * std::exp((b1 - r)*T) * GenzBivariate(y1, -d, -rho1)
                     + S2 * std::exp((b2 - r)*T) * GenzBivariate(y2, d - sigma * std::sqrt(T), - rho2)
-                    + X * std::exp(-r*T) * GenzBivariate(y1 - sigma1 * std::sqrt(T), y2 - sigma2 * std::sqrt(T), rho);
+                    - X * std::exp(-r*T) * GenzBivariate(y1 - sigma1 * std::sqrt(T), y2 - sigma2 * std::sqrt(T), rho);
         return cmin;
     }
 

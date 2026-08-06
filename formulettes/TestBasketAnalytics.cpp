@@ -401,6 +401,31 @@ namespace {
 }
 
 // GRRR  only 2 figures are right ???
+// Min/max parity: pointwise, (max(S1,S2)-X)+ + (min(S1,S2)-X)+ = (S1-X)+ + (S2-X)+,
+// so cmin + cmax = c(S1) + c(S2) for ANY parameters. This is the identity that
+// would have caught the MinimumCall strike-term sign bug (fixed 2026-08-06:
+// cmin at the ATM rho=0.6 point read 73.89 where the true worst-of is 4.8068).
+// MinimumCall itself had no assertion until then — MaximumCall/Put had Haug's
+// 8.0700/1.2181, the min pair had nothing.
+SIBELIUSTEST(TestBasketAnalytics05b) {
+    double grid_S1[3] = {90, 100, 110};
+    double grid_rho[3] = {-0.5, 0, 0.63};
+    for (double S1 : grid_S1) {
+        for (double rho : grid_rho) {
+            double S2 = 105, X = 98, T = 0.5, r = 0.05;
+            double b1 = -0.01, b2 = -0.04, sigma1 = 0.11, sigma2 = 0.16;
+            double cmax = MaximumCall(S1, S2, X, r, b1, b2, sigma1, sigma2, rho, T);
+            double cmin = MinimumCall(S1, S2, X, r, b1, b2, sigma1, sigma2, rho, T);
+            double c1 = BS(true, S1, X, T, r, b1, sigma1);
+            double c2 = BS(true, S2, X, T, r, b2, sigma2);
+            SibeliusAssert(std::abs((cmin + cmax) - (c1 + c2)) < 1e-9);
+        }
+    }
+    // the 2-factor reference point, MC-banded there (4.806 +/- 0.009):
+    double cmin = MinimumCall(100, 100, 100, 0.02, 0.02, 0.02, 0.2, 0.2, 0.6, 1.0);
+    SibeliusAssert(std::abs(cmin - 4.806841665195) < 1e-9);
+}
+
 SIBELIUSTEST(TestBasketAnalytics06) {
     double S1 = 100;
     double S2 = 100;
