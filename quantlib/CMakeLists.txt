@@ -51,3 +51,10 @@ target_link_libraries(asian_ql PRIVATE ${QL_TARGET})
 # analytics are flat-rate only and cannot anchor a curve).
 add_executable(curve_ql curve_ql.cpp)
 target_link_libraries(curve_ql PRIVATE ${QL_TARGET})
+
+# basket_ql — two-asset min/max Europeans three ways: Stulz analytic, MC (with
+# an error estimate) and 2-D PDE. The independent references for the
+# formulettes basket analytics, which have no other cross-check in this repo:
+# the engine's MC is single-asset and its PDE endpoints are all 1-D in spot.
+add_executable(basket_ql basket_ql.cpp)
+target_link_libraries(basket_ql PRIVATE ${QL_TARGET})

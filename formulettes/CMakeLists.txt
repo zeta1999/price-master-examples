@@ -19,6 +19,10 @@ target_include_directories(asian_cli PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 add_executable(barrier_cli barrier_cli.cpp)
 target_include_directories(barrier_cli PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
 
+# basket_cli: two-asset min/max (worst-of / best-of) European options, Stulz.
+add_executable(basket_cli basket_cli.cpp)
+target_include_directories(basket_cli PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+
 # Optional: build the upstream test harness too, so `ci.sh` can run the same
 # analytics unit tests that ship in the Sibelius repo (incl. the Asian tests).
 option(FORMULETTES_TESTS "Build the formulettes test harness" ON)

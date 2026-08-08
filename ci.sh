@@ -7,7 +7,8 @@
 #   1. Build the standalone formulettes analytics + run its unit tests
 #      (includes the Asian option analytics).
 #   2. Build the QuantLib v1.38 reference (FetchContent) and run the Asian
-#      must-match gate (formulettes vs QuantLib [vs Sibelius MC if present]).
+#      must-match gate (formulettes vs QuantLib [vs Sibelius MC if present]),
+#      then the two-asset basket gate (formulettes vs QuantLib analytic/MC/PDE).
 #   3. If a SibeliusSaga binary is available, run the full example suite
 #      (run_examples.sh) against recorded goldens.
 #
@@ -56,6 +57,16 @@ if ./run_asian_compare.sh $QLFLAG; then
   echo "   compare gate: OK"
 else
   echo "   compare gate: FAILED"; fail=1
+fi
+
+# --- 2a. two-asset basket must-match gate ----------------------------------
+# formulettes Stulz vs QuantLib StulzEngine vs QuantLib MC vs QuantLib 2-D PDE.
+# The engine supplies no leg here (single-asset MC, 1-D PDE only).
+echo "== [2a] basket must-match gate (formulettes vs QuantLib analytic/MC/PDE) =="
+if ./run_basket_compare.sh $QLFLAG; then
+  echo "   basket gate: OK"
+else
+  echo "   basket gate: FAILED"; fail=1
 fi
 
 # --- 2b. shipped demo binaries: reassemble + verify sha256 -----------------
