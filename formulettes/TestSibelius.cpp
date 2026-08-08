@@ -28,7 +28,11 @@
 //#include <lbfgs.h>
 //#include <cppad/cppad.hpp>
 //#include <optim.hpp>
-#ifndef __APPLE__
+// Only when the build actually enabled OpenMP: the `#pragma omp` in
+// TestSibelius.h degrade to serial without it, but omp_set_*() are real symbols
+// that need libgomp, so referencing them unconditionally breaks the link on a
+// non-OpenMP build (e.g. plain g++ on Linux, which is what ci.sh uses).
+#ifdef _OPENMP
 #include <omp.h>
 #endif
 
@@ -379,7 +383,7 @@ SIBELIUSTEST(TestEnum01) {
 int main(int argc, char *argv[]) {
    // Sibelius::InitCalendar();
    // Sibelius::ReadConfig();
-#ifndef __APPLE__   
+#ifdef _OPENMP
     omp_set_dynamic(1);
     omp_set_nested(1);
 #endif
