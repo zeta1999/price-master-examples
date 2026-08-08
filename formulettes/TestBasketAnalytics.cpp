@@ -400,7 +400,43 @@ namespace {
     };
 }
 
-// GRRR  only 2 figures are right ???
+// GenzBivariate over the HIGH-|rho| range the table in TestBasketAnalytics01
+// never reaches. Until 2026-08-08 three defects lived there, all invisible to
+// the existing goldens because Haug's point is rho=0.63 and the 2-factor
+// reference point is rho=0.6, both below the 0.75 branch cut:
+//   * NG=3 indexed XX[10][3]/W[10][3] out of bounds (uninitialised stack),
+//   * XX[9][2] had a misplaced decimal point,
+//   * the |rho|>=0.925 branch multiplied by 2 where Genz divides.
+// On an arm64 clang build the function returned NaN for EVERY |rho| >= 0.75,
+// so MinimumCall(..., rho=0.8) was NaN. Reference values below are from
+// independent Simpson quadrature of int phi(x) Phi((y-rho x)/sqrt(1-rho^2)) dx.
+SIBELIUSTEST(TestBasketAnalytics01b) {
+    struct { double x, y, rho, m; } t[] = {
+        { 0.3, -0.4,  0.75, 0.3196398236866396},
+        { 0.3, -0.4,  0.80, 0.3269264289957132},
+        { 0.3, -0.4,  0.90, 0.3400007205347664},
+        { 0.3, -0.4,  0.95, 0.3439798465965111},
+        { 0.3, -0.4,  0.99, 0.3445782544410709},
+        { 0.3, -0.4, -0.80, 0.0784921026819835},
+        { 0.3, -0.4, -0.90, 0.0503209025247124},
+        { 2.0,  0.7,  0.99, 0.7580363477765849},
+        { 0.0,  0.0,  0.80, 0.3975836176504437},
+        { 0.0,  0.0,  0.95, 0.4494586879478691},
+    };
+    for (auto& c : t) SibeliusAssert(std::abs(GenzBivariate(c.x, c.y, c.rho) - c.m) < 1e-9);
+    // and the prices that depend on it must be finite and ordered at high rho
+    for (double rho : {0.8, 0.9, 0.95}) {
+        double cmin = MinimumCall(100, 100, 100, 0.02, 0.02, 0.02, 0.2, 0.2, rho, 1.0);
+        double cmax = MaximumCall(100, 100, 100, 0.02, 0.02, 0.02, 0.2, 0.2, rho, 1.0);
+        double c1 = BS(true, 100, 100, 1.0, 0.02, 0.02, 0.2);
+        SibeliusAssert(std::isfinite(cmin) && std::isfinite(cmax));
+        SibeliusAssert(cmin <= c1 + 1e-9 && c1 <= cmax + 1e-9);
+        SibeliusAssert(std::abs((cmin + cmax) - 2.0 * c1) < 1e-9);
+    }
+}
+
+// GRRR  only 2 figures are right ???  (refers to TestBasketAnalytics06 below)
+
 // Min/max parity: pointwise, (max(S1,S2)-X)+ + (min(S1,S2)-X)+ = (S1-X)+ + (S2-X)+,
 // so cmin + cmax = c(S1) + c(S2) for ANY parameters. This is the identity that
 // would have caught the MinimumCall strike-term sign bug (fixed 2026-08-06:

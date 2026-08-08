@@ -67,7 +67,10 @@ namespace Sibelius {
         W[8][2] = 0.1491729864726037;
         XX[8][2] = -0.2277858511416451;
         W[9][2] = 0.1527533871307259;
-        XX[9][2] = -0.7652652113349733;
+        // Was -0.7652652113349733 until 2026-08-08: a misplaced decimal point.
+        // The 20-point Gauss-Legendre node is -0.0765265211334973, and the
+        // column is monotone increasing toward 0 like every other column here.
+        XX[9][2] = -0.0765265211334973;
 
         if (std::abs(rho) < 0.3) {
             NG = 0;
@@ -77,7 +80,10 @@ namespace Sibelius {
                 NG= 1;
                 LG = 6;
             } else {
-                NG = 3;
+                // Was NG = 3 until 2026-08-08, indexing XX[10][3]/W[10][3] out
+                // of bounds (valid columns are 0..2) and reading uninitialised
+                // stack. Genz's original is 1-based; the 10-node column is 2.
+                NG = 2;
                 LG = 10;
             }
         }
@@ -111,7 +117,9 @@ namespace Sibelius {
                 bs = (h - k)*(h-k);
                 c = (4.0 - hk) / 8.0;
                 d = (12.0 - hk) / 16.0;
-                asr = - (bs / Ass + hk) * 2.0;
+                // Genz DIVIDES by 2 here; this multiplied until 2026-08-08,
+                // which cost ~4e-3 absolute at rho = 0.95.
+                asr = - (bs / Ass + hk) / 2.0;
                 if (asr > -100.0) { BVN = A*std::exp(asr) * (1.0 - c * (bs - Ass) * (1-d * bs / 5.0) / 3.0 + c * d * Ass * Ass / 5.0 ); }
                 if (- hk < 100.0) {
                     b = std::sqrt(bs);
