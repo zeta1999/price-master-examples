@@ -10,6 +10,16 @@ engine, so you can run the examples in this repo without building from source.
 | `SibeliusSaga-linux-amd64-cuda`   | Linux x86-64 + NVIDIA   | CUDA | ✅ shipped |
 | `SibeliusSaga-linux-arm64`        | Linux aarch64           | none (CPU) | built on an arm64 host (or a host with QEMU `binfmt`) via `Sibelius/build-demos.sh linux-arm64` |
 | `SibeliusSaga-macos-arm64-metal`  | macOS Apple-Silicon     | Metal | built on a Mac — see the engine repo's `build-demos-macos.md` / CI |
+| `SibeliusSaga-macos-arm64`        | macOS Apple-Silicon     | none (CPU) | built on a Mac via `Sibelius/build-demos.sh macos-arm64` |
+
+On Apple Silicon `run_examples.sh` prefers the `-metal` binary and falls back to
+the CPU-only one. **Prefer `-metal` for the example suite**: two examples are
+backend-dependent and do not pass on the CPU-only build —
+`01-vanilla/american-put-lsm` needs a GPU outright (`AriaLSMPrice/1` returns
+`{"error":"No GPU available for LSM"}`), and `05-risk/book-price`'s golden was
+recorded on Metal, whose reduction order differs from the CPU path by ~0.2% on
+`book_pv`. The CPU-only binary is for Macs where the Metal endpoints are
+unwanted or unavailable, not as a drop-in for golden diffing.
 
 `MANIFEST.json` records each shipped binary's platform, SHA-256 and its part
 list. The `linux-arm64` and `macos-arm64-metal` binaries are produced on their

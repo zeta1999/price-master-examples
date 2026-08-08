@@ -3,9 +3,10 @@
   "split_bytes": 30000000,
   "reassemble": "run bin/reassemble.sh (or run_examples.sh auto-reassembles) to concatenate the .partNN chunks back into each binary; verified against sha256",
   "binaries": [
-    { "name": "SibeliusSaga-linux-amd64-cuda", "platform": "linux-amd64-cuda", "sha256": "1b08136895114900fdf97513e56bf008c1be99a9729d916a64e633aba3ef9939", "bytes": 103775072, "parts": ["SibeliusSaga-linux-amd64-cuda.part00","SibeliusSaga-linux-amd64-cuda.part01","SibeliusSaga-linux-amd64-cuda.part02","SibeliusSaga-linux-amd64-cuda.part03"] },
+    { "name": "SibeliusSaga-linux-amd64-cuda", "platform": "linux-amd64-cuda", "sha256": "e0f958e23941f93e1d7e145811fd6c6c49cf251b332818a5acf6ddc9d231645a", "bytes": 104042000, "parts": ["SibeliusSaga-linux-amd64-cuda.part00","SibeliusSaga-linux-amd64-cuda.part01","SibeliusSaga-linux-amd64-cuda.part02","SibeliusSaga-linux-amd64-cuda.part03"] },
     { "name": "SibeliusSaga-linux-amd64", "platform": "linux-amd64", "sha256": "aae5b9baf7b460bbd75667a0d112e8579bac687bffac16655fb48190e46a026a", "bytes": 99944392, "parts": ["SibeliusSaga-linux-amd64.part00","SibeliusSaga-linux-amd64.part01","SibeliusSaga-linux-amd64.part02","SibeliusSaga-linux-amd64.part03"] },
     { "name": "SibeliusSaga-linux-arm64", "platform": "linux-arm64", "sha256": "8c6237b0d83bcd9e0cb0afbf5c011a64ea3ea0c63faeb20461b368b46bfc6717", "bytes": 98717592, "parts": ["SibeliusSaga-linux-arm64.part00","SibeliusSaga-linux-arm64.part01","SibeliusSaga-linux-arm64.part02","SibeliusSaga-linux-arm64.part03"] },
-    { "name": "SibeliusSaga-macos-arm64-metal", "platform": "macos-arm64-metal", "sha256": "85d01b57ee2431dc397330647e90dd4858b0df1be198c5ba005b4035b4f7f4cd", "bytes": 6481184, "parts": ["SibeliusSaga-macos-arm64-metal.part00"] }
+    { "name": "SibeliusSaga-macos-arm64-metal", "platform": "macos-arm64-metal", "sha256": "3652b71d15e42b63efa4b542bbb792c78914e4275844d2d3df4a57af00cd1f1b", "bytes": 6481184, "parts": ["SibeliusSaga-macos-arm64-metal.part00"] },
+    { "name": "SibeliusSaga-macos-arm64", "platform": "macos-arm64", "sha256": "a2ec37babcbc4580e711bca8514ae20d3035b495bee40e9ee3df47d7fa1b4148", "bytes": 6288272, "parts": ["SibeliusSaga-macos-arm64.part00"] }
   ]
 }
