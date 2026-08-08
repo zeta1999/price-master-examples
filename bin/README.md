@@ -13,13 +13,21 @@ engine, so you can run the examples in this repo without building from source.
 | `SibeliusSaga-macos-arm64`        | macOS Apple-Silicon     | none (CPU) | built on a Mac via `Sibelius/build-demos.sh macos-arm64` |
 
 On Apple Silicon `run_examples.sh` prefers the `-metal` binary and falls back to
-the CPU-only one. **Prefer `-metal` for the example suite**: two examples are
-backend-dependent and do not pass on the CPU-only build —
-`01-vanilla/american-put-lsm` needs a GPU outright (`AriaLSMPrice/1` returns
-`{"error":"No GPU available for LSM"}`), and `05-risk/book-price`'s golden was
-recorded on Metal, whose reduction order differs from the CPU path by ~0.2% on
-`book_pv`. The CPU-only binary is for Macs where the Metal endpoints are
-unwanted or unavailable, not as a drop-in for golden diffing.
+the CPU-only one.
+
+Every endpoint now has a CPU path: `AriaLSMPrice/1` gained a CPU
+Longstaff-Schwartz backend (2026-08-08), so American pricing no longer needs a
+GPU. It agrees with Metal to ~8e-5 relative on `01-vanilla/american-put-lsm`
+(9.799480 vs 9.800245); the result carries `"gpu": "cpu"` or `"metal"` so you
+can always tell which backend priced it, and that example now carries an
+`expected/.tolerance` covering the spread.
+
+One example still does not pass on the CPU-only build: `05-risk/book-price`,
+whose golden was recorded on Metal — the CPU reduction order moves `book_pv` by
+~0.2% and one `trade_pvs` entry by ~1%. So the CPU-only binary scores
+54 pass / 1 fail / 2 skip against Metal-recorded goldens, versus 57/57 for
+`-metal`. **Prefer `-metal` for golden diffing on a Mac**; the CPU-only binary
+is for hosts where the Metal endpoints are unwanted or unavailable.
 
 `MANIFEST.json` records each shipped binary's platform, SHA-256 and its part
 list. The `linux-arm64` and `macos-arm64-metal` binaries are produced on their

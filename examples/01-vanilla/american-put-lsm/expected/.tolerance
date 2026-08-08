@@ -1,0 +1,31 @@
+# AriaLSMPrice/1 is backend-dependent. The golden was recorded on Metal, whose
+# Longstaff-Schwartz regression runs on the GPU once the ITM path count clears
+# 100k; the CPU fallback (added 2026-08-08, used when no GPU is present)
+# accumulates the same normal equations in a different order. Measured spread
+# between the two backends on this input:
+#
+#   price                   9.800245184 (metal)  vs  9.799480312 (cpu)  |d|=7.7e-4
+#   early_exercise_premium  0.428982683          vs  0.428217810        |d|=7.7e-4
+#   exercise_count          343615               vs  343940             |d|=325
+#
+# Note the premium carries the SAME absolute discrepancy as the price — it is
+# price minus the European value — but is ~23x smaller, so a purely relative
+# gate is ~23x stricter on it than on the price it derives from. That is what
+# the abs floor below is for; it is not a loosening of the price gate, which
+# stays at the default 1e-3 relative (9.8e-3 here, ~13x the observed spread).
+# exercise_count is likewise covered by rel alone (344 gate vs 325 observed).
+#
+# SCOPE: this covers the CPU-vs-Metal spread on macOS, where the golden was
+# recorded. It does NOT make the example pass on Linux. The LSM normals come
+# from std::normal_distribution, which is not specified to produce the same
+# stream across standard libraries, so libstdc++ draws a different sequence
+# than libc++: linux-arm64 gives price 9.798970 (fine, 1.3e-3 off) but
+# exercise_count 342590 against a 344 gate — a 1025 miss. Loosening rel to
+# ~5e-3 would paper over that, at the cost of a 38x-slack price gate, so it is
+# deliberately not done. On Linux this example sits in the same pre-existing
+# cross-platform-golden bucket as aad-greeks, rough-vol-smile, var-backtest,
+# the 06-ml pair and the 10-time-series trio. The real fix is to give LSM the
+# portable RNG the MC endpoints already use (see AriaCPULSM.h), which would
+# rebase the Metal and CUDA goldens too.
+rel=1e-3
+abs=2e-3
