@@ -36,9 +36,13 @@ done
 
 GEN="Unix Makefiles"; command -v ninja >/dev/null 2>&1 && GEN="Ninja"
 
+# Explicit build parallelism — see the note in ci.sh. A bare `-j` is unbounded
+# under Unix Makefiles and cannot be capped via MAKEFLAGS. Override: BUILD_JOBS=N
+BUILD_JOBS="${BUILD_JOBS:-4}"
+
 echo "== building formulettes/basket_cli =="
 cmake -S formulettes -B formulettes/build -G "$GEN" -DCMAKE_BUILD_TYPE=Release \
-      -DFORMULETTES_TESTS=ON >/dev/null && cmake --build formulettes/build --target basket_cli -j
+      -DFORMULETTES_TESTS=ON >/dev/null && cmake --build formulettes/build --target basket_cli -j"$BUILD_JOBS"
 BASKET_CLI="$ROOT/formulettes/build/basket_cli"
 
 BASKET_QL=""
@@ -47,7 +51,7 @@ if [ "$WANT_QL" = true ]; then
   QLEXTRA=""
   if command -v brew >/dev/null 2>&1; then QLEXTRA="-DBoost_ROOT=$(brew --prefix boost 2>/dev/null)"; fi
   if cmake -S quantlib -B quantlib/build -G "$GEN" -DCMAKE_BUILD_TYPE=Release $QLEXTRA >/tmp/qlb_cfg.log 2>&1 \
-     && cmake --build quantlib/build --target basket_ql -j >/tmp/qlb_bld.log 2>&1; then
+     && cmake --build quantlib/build --target basket_ql -j"$BUILD_JOBS" >/tmp/qlb_bld.log 2>&1; then
     BASKET_QL="$ROOT/quantlib/build/basket_ql"
   else
     echo "   WARNING: QuantLib build failed (see /tmp/qlb_cfg.log, /tmp/qlb_bld.log); continuing without it."

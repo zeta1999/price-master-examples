@@ -31,6 +31,13 @@ WANT_QL=true
 for a in "$@"; do case "$a" in --no-quantlib) WANT_QL=false ;; esac; done
 
 GEN="Unix Makefiles"; command -v ninja >/dev/null 2>&1 && GEN="Ninja"
+
+# Build parallelism. MUST be an explicit number: a bare `-j` means UNLIMITED
+# jobs under Unix Makefiles (and ninja's own ncpu+2 default otherwise), and an
+# explicit -j on the command line overrides MAKEFLAGS — so this cannot be capped
+# from the environment and has to live here. QuantLib's template-heavy TUs run
+# ~1-1.5 GB per compiler, so the default is deliberately well under core count.
+BUILD_JOBS="${BUILD_JOBS:-4}"
 fail=0
 
 echo "############################################################"
@@ -40,7 +47,7 @@ echo "############################################################"
 # --- 1. formulettes analytics + unit tests ---------------------------------
 echo "== [1/3] formulettes: build + unit tests =="
 if cmake -S formulettes -B formulettes/build -G "$GEN" -DCMAKE_BUILD_TYPE=Release -DFORMULETTES_TESTS=ON >/tmp/pme_f_cfg.log 2>&1 \
-   && cmake --build formulettes/build -j >/tmp/pme_f_bld.log 2>&1; then
+   && cmake --build formulettes/build -j"$BUILD_JOBS" >/tmp/pme_f_bld.log 2>&1; then
   if ./formulettes/build/TestSibeliusFormulettes "" >/tmp/pme_f_test.log 2>&1; then
     echo "   formulettes: OK"
   else
