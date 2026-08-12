@@ -98,9 +98,20 @@ mkdir -p outputs
 RED=$'\033[0;31m'; GRN=$'\033[0;32m'; YEL=$'\033[0;33m'; NC=$'\033[0m'
 PASS=0; FAIL=0; SKIP=0; NEW=0; UPD=0
 
+# Say WHICH binary won resolution, not just its path. A bare path scrolls past
+# unread: on 2026-08-12 a stale ../Sibelius/build_release build was scored for a
+# full run (51/57) before anyone noticed the suite was not testing the shipped
+# binary at all. Name the source so a fallback cannot pass for the real thing.
+case "$SAGA" in
+  "$ROOT/bin/"*)              SAGA_SRC="shipped demo binary (bin/, sha256-verified)" ;;
+  "$ROOT/../Sibelius/"*)      SAGA_SRC="sibling DEV BUILD — not the shipped binary; rebuild it or export SIBELIUS_BIN" ;;
+  *)                          SAGA_SRC="explicit SIBELIUS_BIN / argument" ;;
+esac
+
 echo "============================================================"
 echo "price-master-examples"
 echo "Binary:    $SAGA"
+echo "Source:    $SAGA_SRC"
 echo "Compare:   $COMPARE   (rel=$REL_TOL abs=$ABS_TOL)"
 echo "============================================================"
 

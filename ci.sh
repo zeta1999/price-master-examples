@@ -90,30 +90,31 @@ else
 fi
 
 # --- 3. full example suite (needs SibeliusSaga) ----------------------------
-# Prefer an explicit/locally-built binary; otherwise fall back to the shipped
-# demo binary in bin/ (run_examples.sh auto-detects + reassembles it).
+# Binary resolution lives in run_examples.sh and NOWHERE ELSE. This stage used
+# to re-implement it with a DIFFERENT order — the two sibling dev builds ahead
+# of bin/ — so whatever stale artifact happened to sit in
+# ../Sibelius/build_release silently outranked the sha256-verified binary the
+# repo actually ships. On 2026-08-12 that scored 51/57: six local-vol / PDE
+# exotic examples "failed" only because that dev build predated the endpoints
+# they exercise. The gate was measuring a binary nobody asked it to measure.
+#
+# Same defect shape as the Asian gate's missing MC leg (see run_asian_compare.sh):
+# a comparison quietly run against the wrong inputs still prints a verdict. If
+# you want a specific binary, export SIBELIUS_BIN — run_examples.sh honours it
+# ahead of everything else. Do not add a second resolver here.
 echo "== [3/3] example suite (run_examples.sh) =="
-SAGA=""
-for cand in "${SIBELIUS_BIN:-}" \
-            "$ROOT/../Sibelius/build_release/SibeliusSaga" \
-            "$ROOT/../Sibelius/build_metal/SibeliusSaga"; do
-  if [ -n "$cand" ] && [ -x "$cand" ]; then SAGA="$cand"; break; fi
-done
-if [ -n "$SAGA" ]; then
-  if SIBELIUS_BIN="$SAGA" ./run_examples.sh; then
-    echo "   example suite: OK"
-  else
-    echo "   example suite: FAILED"; fail=1
-  fi
-elif ls bin/SibeliusSaga-*.part00 >/dev/null 2>&1; then
-  echo "   (using shipped demo binary from bin/)"
+if [ -n "${SIBELIUS_BIN:-}" ] \
+   || ls bin/SibeliusSaga-*.part00 >/dev/null 2>&1 \
+   || [ -x "$ROOT/../Sibelius/build_release/SibeliusSaga" ] \
+   || [ -x "$ROOT/../Sibelius/build_metal/SibeliusSaga" ]; then
   if ./run_examples.sh; then
     echo "   example suite: OK"
   else
     echo "   example suite: FAILED"; fail=1
   fi
 else
-  echo "   example suite: SKIP (no SibeliusSaga binary; set SIBELIUS_BIN)"
+  echo "   example suite: SKIP (no SibeliusSaga binary anywhere: no SIBELIUS_BIN,"
+  echo "                        no bin/SibeliusSaga-*.part00, no sibling dev build)"
 fi
 
 echo "############################################################"

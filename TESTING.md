@@ -91,13 +91,32 @@ the output file, which is clean JSON. `run_examples.sh` discards the banner.)
 ## 2. Run the examples
 
 ```bash
-# auto-detect ../Sibelius/build_release/SibeliusSaga:
+# auto-detect (see the resolution order below):
 ./run_examples.sh
 
 # or point at any binary explicitly:
 SIBELIUS_BIN=/path/to/SibeliusSaga ./run_examples.sh
 ./run_examples.sh /path/to/SibeliusSaga
 ```
+
+**Resolution order**, highest first — `run_examples.sh` is the only place this
+is decided, and `ci.sh` / `run_asian_compare.sh` defer to it:
+
+1. `SIBELIUS_BIN`, or the path passed as an argument
+2. the shipped demo binary in [`bin/`](bin/) for your platform (reassembled from
+   its `.partNN` chunks and sha256-checked on the fly)
+3. `../Sibelius/build_release/SibeliusSaga`, then `../Sibelius/build_metal/SibeliusSaga`
+
+Note that **`bin/` outranks a sibling dev build**: the shipped binary is pinned
+by sha256, a dev build is whatever was last compiled there and can silently be
+months stale. If you are iterating on the engine, export `SIBELIUS_BIN` so your
+build is used deliberately rather than by accident. Every run prints the binary
+it chose *and* which of the three sources it came from — check that line before
+believing a result.
+
+> Agents: [`CLAUDE.md`](CLAUDE.md) collects the non-obvious traps in this repo
+> (duplicate vendored headers, when a binary rebuild is pure metadata churn,
+> why parallelism is pinned). Worth reading before changing CI or `bin/`.
 
 Expected tail on a machine **with** a GPU (CUDA or Metal):
 
