@@ -1,0 +1,8 @@
+# Structural (2026-10-29, Renaud: "check we build and kind of match prices for now"; 10 bp OK, not 1%).
+# Run for cleanliness only, not diffed. The golden was recorded on macOS (libc++, some on Metal) with few
+# Monte-Carlo paths or ML samples; Linux draws different streams (std::normal_distribution, see
+# 01-vanilla/american-put-lsm/expected/.tolerance), so the diff measured golden noise, not engine error.
+# Evidence on linux-arm64 (shipped bc17b485…): aad-greeks at 1M paths prices 14.2353 vs Black-Scholes
+# 14.2313 (2.8 bp; the 32k-path golden is 69 bp off BS); book-price at 4x paths is within 8 bp of its golden.
+# Prices are gated by run_asian_compare.sh / run_basket_compare.sh (formulettes vs QuantLib).
+# Real fix: portable RNG for these endpoints and goldens recorded per platform with enough paths.
